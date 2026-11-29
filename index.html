@@ -769,8 +769,7 @@
         <use href="#petal" transform="rotate(288 12 12)" />
         <circle cx="12" cy="12" r="1.7" />
       </svg>Rapflix</a>
-    <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" />
-    </svg>Rapflix</a>
+
     <nav aria-label="Menu chính">
       <a href="#top" data-go="home">Trang chủ</a>
       <a href="#phim" data-go="home">Phim Lẻ</a>
@@ -901,9 +900,34 @@
         credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License, All Rights Reserved"
       },
       {
-        trailer: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: ?, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        trailer: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
         desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
+        credit: "“OVERGROWN” © Blender Foundation, studio.blender.org, CC BY 4.0"
+      },
+      {
+        yt: "iuRegSnmqhLIJFpz", title: "SINGULARITY", year: 2026, min: 7, genre: "Hoạt hình, Phiêu lưu, Giả tưởng",
+        desc: "Lấy bối cảnh ở thời kỳ sơ khai xa xưa của vũ trụ, khi các vì sao và thiên hà còn rất trẻ. Một sinh vật sống đơn độc, kỳ lạ, hình dạng giống như một tinh thể, đang lang thang trong không gian vô tận. Nó tìm kiếm một nơi để tồn tại và phát triển.",
+        credit: "“SINGULARITY” © Blender Foundation, studio.blender.org, CC BY 4.0"
+      },
+      {
+        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
+      },
+      {
+        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
+      },
+      {
+        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
+      },
+      {
+        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
       },
     ];
 
@@ -915,7 +939,7 @@
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>';
     const KINDS = { full: "Phim đầy đủ", trailer: "Trailer", teaser: "Teaser" };
     let cur = 0, lastFocus = null;
-    
+
     function renderBillboard() {
       const m = MOVIES[0];
       if (!m) return;
@@ -989,13 +1013,17 @@
     const setLib = a => { try { localStorage.setItem(LIB_KEY, JSON.stringify(a)); } catch { } };
     function showLib() {
       resetSearch();
-      const ids = getLib();
-      showList("Thư Viện của tôi", MOVIES.map((m, i) => i).filter(i => ids.includes(MOVIES[i].yt)),
-        "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện.");
+      const keys = getLib();
+      showList(
+        "Thư Viện",
+        MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i]))),
+        "Chưa có phim nào. Mở một phim rồi bấm Lưu vào Thư Viện."
+      );
       scrollTo(0, 0);
     }
+
     function renderSave() {
-      const on = getLib().includes(MOVIES[cur].yt);
+      const on = getLib().includes(movieKey(MOVIES[cur]));
       $("#save").textContent = on ? "♥ Đã lưu trong Thư Viện" : "♡ Lưu vào Thư Viện";
     }
     function renderGenreMenu() {
@@ -1041,7 +1069,12 @@
         resetSearch(); document.activeElement.blur();
         showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => MOVIES[i].genre === gn.dataset.genre), ""); scrollTo(0, 0); return;
       }
-      if (e.target.closest("#save")) { const id = MOVIES[cur].yt, a = getLib(); setLib(a.includes(id) ? a.filter(x => x !== id) : [...a, id]); return renderSave(); }
+      if (e.target.closest("#save")) {
+        const k = movieKey(MOVIES[cur]);
+        const a = getLib();
+        setLib(a.includes(k) ? a.filter(x => x !== k) : [...a, k]);
+        return renderSave();
+      }
       const tab = e.target.closest("[data-tab]"); if (tab) return showKind(tab.dataset.tab);
       const ar = e.target.closest(".arrow");
       if (ar) { const rail = ar.parentElement.querySelector(".rail"); return rail.scrollBy({ left: +ar.dataset.dir * rail.clientWidth * .85, behavior: "smooth" }); }
