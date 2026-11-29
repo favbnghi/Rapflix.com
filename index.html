@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Phim Mở – Kho xem phim lớn và phim ngắn miễn phí, hợp pháp</title>
+  <title>Rapflix – Kho xem phim lớn và phim ngắn miễn phí, hợp pháp</title>
   <meta name="description"
     content="Tuyển tập phim ngắn giấy phép mở (Creative Commons). Xem miễn phí, không quảng cáo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -768,9 +768,9 @@
         <use href="#petal" transform="rotate(216 12 12)" />
         <use href="#petal" transform="rotate(288 12 12)" />
         <circle cx="12" cy="12" r="1.7" />
-      </svg>Phim Mở</a>
+      </svg>Rapflix</a>
     <path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" />
-    </svg>Phim Mở</a>
+    </svg>Rapflix</a>
     <nav aria-label="Menu chính">
       <a href="#top" data-go="home">Trang chủ</a>
       <a href="#phim" data-go="home">Phim Lẻ</a>
@@ -856,45 +856,55 @@
     // Phim đầu tiên trong mảng là phim nổi bật ở đầu trang.
     const MOVIES = [
       {
-        yt: "eRsGyueVLvQ", trailer: "", teaser: "", title: "Sintel", year: 2010, min: 15, genre: "Giả tưởng",
+        trailer: "kxFh_KE89UQtrHTO", teaser: "By70JIaBD2gAU4cD", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước",
+        desc: "Một thiếu niên đang yêu lên kế hoạch chinh phục chàng trai được ngưỡng mộ nhất trường bằng cách thay đổi mái tóc xoăn thành thẳng — cho đến khi một học sinh mới chuyển đến làm thay đổi mọi thứ.",
+        credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
+      },
+      {
+        yt: "eRsGyueVLvQ", title: "Sintel", year: 2010, min: 15, genre: "Giả tưởng, Phiêu lưu, Chính kịch",
         desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
         credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
       },
       {
-        yt: "aqz-KE-bpKQ", trailer: "", teaser: "", title: "Big Buck Bunny", year: 2008, min: 10, genre: "Hoạt hình",
+        yt: "aqz-KE-bpKQ", title: "Big Buck Bunny", year: 2008, min: 10, genre: "Hoạt hình, Hài hước, Gia đình",
         desc: "Chú thỏ khổng lồ hiền lành bị ba con gặm nhấm tinh nghịch chọc phá. Khi chúng đi quá xa, chú quyết định dạy cho chúng một bài học.",
         credit: "“Big Buck Bunny” © Blender Foundation, peach.blender.org, CC BY 3.0"
       },
       {
-        yt: "R6MlUcmOul8", title: "Tears of Steel", year: 2012, min: 12, genre: "Khoa học viễn tưởng",
+        yt: "R6MlUcmOul8", title: "Tears of Steel", year: 2012, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
         desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
         credit: "“Tears of Steel” © Blender Foundation, mango.blender.org, CC BY 3.0"
       },
       {
-        yt: "P2aqQUS41KGoWI7L", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng",
+        yt: "P2aqQUS41KGoWI7L", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
         desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
         credit: "“Tears of Steel - 4k version (in HD)” © Blender Foundation, ttearsofsteel.org, CC BY 3.0"
       },
       {
-        yt: "TLkA0RELQ1g", title: "Elephants Dream", year: 2006, min: 11, genre: "Khoa học viễn tưởng",
+        yt: "TLkA0RELQ1g", title: "Elephants Dream", year: 2006, min: 11, genre: "Khoa học viễn tưởng, Hoạt hình",
         desc: "Hai nhân vật Proog và Emo khám phá một cỗ máy khổng lồ kỳ lạ. Bộ phim ngắn 3D đầu tiên được làm hoàn toàn bằng phần mềm mã nguồn mở.",
         credit: "“Elephants Dream” © Blender Foundation, orange.blender.org, CC BY 2.5"
       },
       {
-        yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình",
+        yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình, Khoa học viễn tưởng, Hài đen",
         desc: "Franck, một chú cừu buồn chán, gặp một người bán hàng kỳ lạ và được đề nghị những cuộc đời khác để thử.",
         credit: "“Cosmos Laundromat” © Blender Foundation, gooseberry.blender.org, CC BY 4.0"
       },
       {
-        yt: "WhWc3b3KhnY", title: "Spring", year: 2019, min: 8, genre: "Giả tưởng",
+        yt: "WhWc3b3KhnY", title: "Spring", year: 2019, min: 8, genre: "Giả tưởng, Hoạt hình, Phiêu lưu",
         desc: "Một cô bé chăn cừu cùng chú chó của mình đối mặt với các linh hồn cổ xưa để mùa xuân có thể trở lại.",
         credit: "“Spring” © Blender Foundation, cloud.blender.org/spring, CC BY 4.0"
       },
       {
-        yt: "OfpLBqiEVlyiuypK", trailer: "2JZK_PI3xqqWpZPA", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình",
+        yt: "OfpLBqiEVlyiuypK", trailer: "2JZK_PI3xqqWpZPA", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
         desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những 'quái vật' đáng sợ đang rình rập và tấn công mình.",
         credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License, All Rights Reserved"
-      }
+      },
+      {
+        trailer: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: ?, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
+      },
     ];
 
     const $ = s => document.querySelector(s);
@@ -905,11 +915,21 @@
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>';
     const KINDS = { full: "Phim đầy đủ", trailer: "Trailer", teaser: "Teaser" };
     let cur = 0, lastFocus = null;
-
+    
     function renderBillboard() {
       const m = MOVIES[0];
+      if (!m) return;
+
+      const MAIN_BANNER = "https://i-giaitri.vnecdn.net/2025/09/11/love-untangled-movie-2024-1757-5146-4644-1757582867.jpg";
+      const bannerSrc = m.banner || MAIN_BANNER;
+
       $("#billboard").innerHTML = `
-    <img src="https://i.ytimg.com/vi/${m.yt}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='${hq(m.yt)}'">
+    <img 
+      src="${esc(bannerSrc)}" 
+      alt="${esc(m.title)}" 
+      loading="eager"
+      onerror="this.onerror=null;this.src='${esc(hq(m.yt))}';"
+    >
     <div class="bb-body">
       <h1>${esc(m.title)}</h1>
       <div class="meta">${meta(m)}</div>
@@ -918,7 +938,8 @@
         <button class="btn main" data-i="0" data-k="full">${PLAY} Phát</button>
         <button class="btn soft" data-i="0" data-k="trailer">Xem trailer</button>
       </div>
-    </div>`;
+    </div>
+  `;
     }
 
     function cardHTML(i, k) {
@@ -935,7 +956,7 @@
       const all = MOVIES.map((_, i) => [i, "full"]);
       const genres = [...new Set(MOVIES.map(m => m.genre))];
       const rows = [
-        { id: "phim", title: "Mới thêm trên Phim Mở", items: all },
+        { id: "phim", title: "Mới thêm trên Rapflix", items: all },
         ...genres.map(g => ({ title: g, items: all.filter(([i]) => MOVIES[i].genre === g) })),
         { id: "clips", title: "Trailer và teaser", items: MOVIES.flatMap((_, i) => [[i, "trailer"], [i, "teaser"]]) }
       ];
@@ -958,7 +979,7 @@
       const t = fold(term.trim());
       if (!t) return showHome();
       const hits = MOVIES.map((m, i) => [m, i]).filter(([m]) => fold(m.title + " " + m.desc + " " + m.genre).includes(t)).map(([, i]) => i);
-      showList(`Kết quả cho “${term.trim()}”`, hits, "Không tìm thấy phim nào. Thử từ khóa khác hoặc xóa ô tìm kiếm để xem tất cả.");
+      showList(`Kết quả cho “${term.trim()}”`, hits, "Không tìm thấy phim nào cả...");
     }
     function resetSearch() { q.value = ""; search.classList.remove("open"); }
 
