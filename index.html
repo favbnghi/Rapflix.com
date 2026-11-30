@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rapflix – Kho xem phim lớn và phim ngắn miễn phí, hợp pháp</title>
   <meta name="description"
     content="Tuyển tập phim ngắn giấy phép mở (Creative Commons). Xem miễn phí, không quảng cáo.">
@@ -680,7 +680,7 @@
       font-size: 14px
     }
 
-    @media (max-width:700px) {
+    @media (max-width:960px) {
       .capsule {
         display: flex;
         position: fixed;
@@ -698,7 +698,7 @@
       }
     }
 
-    @media (max-width:700px) {
+    @media (max-width:960px) {
       nav {
         display: none
       }
@@ -747,10 +747,346 @@
       cursor: pointer
     }
 
-    @media (max-width:700px) {
+    @media (max-width:960px) {
       .chips {
         display: flex
       }
+    }
+
+    .avatar {
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden
+    }
+
+    .avatar img,
+    .avatar span,
+    .bigav img,
+    .bigav span {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: grid;
+      place-items: center
+    }
+
+    .bellwrap {
+      position: relative
+    }
+
+    .ibtn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: none;
+      cursor: pointer;
+      display: grid;
+      place-items: center
+    }
+
+    .ibtn svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--text);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    #bdot[hidden],
+    #bellP[hidden] {
+      display: none
+    }
+
+    #bdot {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      min-width: 16px;
+      height: 16px;
+      border-radius: 8px;
+      background: var(--pink);
+      color: var(--pink-ink);
+      font-size: 10px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      padding: 0 4px
+    }
+
+    #bellP {
+      position: absolute;
+      right: 0;
+      top: 46px;
+      width: min(320px, 86vw);
+      max-height: 60vh;
+      overflow: auto;
+      background: rgba(10, 10, 15, .97);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px
+    }
+
+    #bellP h4 {
+      font: 600 14px var(--body);
+      margin: 2px 6px 8px
+    }
+
+    #bellP button {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+      padding: 8px;
+      border: 0;
+      border-radius: 10px;
+      background: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px
+    }
+
+    #bellP button:hover {
+      background: rgba(255, 183, 203, .16)
+    }
+
+    #bellP img {
+      width: 64px;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border-radius: 6px
+    }
+
+    .new {
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 600
+    }
+
+    #r-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    select,
+    .chip2 {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text);
+      font: 500 14px var(--body)
+    }
+
+    .chip2 {
+      cursor: pointer
+    }
+
+    .chip2.on {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--pink-ink)
+    }
+
+    #rate {
+      margin-top: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px
+    }
+
+    #rate a {
+      color: var(--pink)
+    }
+
+    .rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      color: var(--muted)
+    }
+
+    .rate-row b {
+      color: var(--text)
+    }
+
+    .stars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px
+    }
+
+    .stars button {
+      border: 0;
+      background: none;
+      color: #4a4458;
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px
+    }
+
+    .stars button.on {
+      color: var(--pink)
+    }
+
+    #acctDlg {
+      width: min(440px, 100% - 24px);
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 18px
+    }
+
+    #acctDlg h3 {
+      font: 800 24px/1.2 var(--display);
+      margin-bottom: 6px
+    }
+
+    #acctDlg p,
+    .note {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px
+    }
+
+    #acctDlg input[type=text],
+    #acctDlg input[type=email],
+    #acctDlg input[type=password] {
+      width: 100%;
+      height: 44px;
+      margin-bottom: 10px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px
+    }
+
+    #acctDlg .btn {
+      width: 100%;
+      justify-content: center;
+      margin-top: 4px
+    }
+
+    #acctDlg .tabsx {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0
+    }
+
+    .bigav {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 10px
+    }
+
+    .bigav span {
+      font-size: 42px
+    }
+
+    .avpick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 12px
+    }
+
+    .avpick button,
+    .avpick label {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--text)
+    }
+
+    .avpick button span {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      font-size: 24px
+    }
+
+    .avpick .on {
+      border-color: var(--pink)
+    }
+
+    .role {
+      display: inline-block;
+      padding: 1px 10px;
+      border-radius: 999px;
+      background: var(--pink);
+      color: var(--pink-ink);
+      font-size: 12px;
+      font-weight: 600;
+      margin-left: 8px
+    }
+
+    .stats {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 8px 0 14px;
+      font-size: 14px
+    }
+
+    .stats p {
+      margin: 2px 0
+    }
+
+    #amsg {
+      color: var(--pink-deep);
+      font-size: 14px;
+      min-height: 20px
+    }
+
+    nav a,
+    nav button,
+    .dd>button {
+      white-space: nowrap
+    }
+
+    nav {
+      gap: 18px
+    }
+
+    #eps:empty {
+      display: none
+    }
+
+    #eps {
+      overflow-x: auto;
+      flex-wrap: nowrap
+    }
+
+    #eps .tab {
+      flex: none
     }
   </style>
 </head>
@@ -772,7 +1108,9 @@
 
     <nav aria-label="Menu chính">
       <a href="#top" data-go="home">Trang chủ</a>
-      <a href="#phim" data-go="home">Phim Lẻ</a>
+      <button data-type="le">Phim Lẻ</button>
+      <button data-type="bo">Phim Bộ</button>
+      <button data-filter>Lọc phim</button>
       <div class="dd"><button aria-haspopup="true">Thể Loại ▾</button>
         <div class="dd-menu" id="genre-menu"></div>
       </div>
@@ -787,7 +1125,14 @@
           </svg></button>
         <input id="q" type="search" placeholder="Tên phim, nội dung" autocomplete="off" aria-label="Tìm phim">
       </div>
-      <div class="avatar" aria-hidden="true">🌸</div>
+      <div class="bellwrap"><button class="ibtn" id="bell" aria-label="Thông báo"><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+          </svg><span id="bdot" hidden></span></button>
+        <div id="bellP" hidden></div>
+      </div>
+      <button class="avatar" id="acct" aria-label="Tài khoản"></button>
     </div>
   </header>
 
@@ -798,6 +1143,7 @@
     </div>
     <section id="results" hidden aria-live="polite">
       <h2 id="r-title"></h2>
+      <div id="r-tools"></div>
       <div class="grid" id="r-grid"></div>
     </section>
   </main>
@@ -825,8 +1171,8 @@
   </div>
 
   <footer>
-    <p>Các phim trên trang được phát hành theo giấy phép Creative Commons Attribution (CC BY). Bản quyền thuộc về tác
-      giả, được ghi trong phần thông tin của từng phim.</p>
+    <p>Các phim trên trang được phát hành theo giấy phép ghi trong phần thông tin của từng phim (phần lớn là Creative
+      Commons Attribution). Bản quyền thuộc về tác giả hoặc nhà phát hành.</p>
     <p>Giấy phép: <a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>,
       <a href="https://creativecommons.org/licenses/by/3.0/deed.vi" target="_blank" rel="noopener">CC BY 3.0</a>, <a
         href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>. Video
@@ -843,6 +1189,7 @@
       <h3 id="m-title"></h3>
       <div class="meta" id="m-meta"></div>
       <p id="m-desc"></p>
+      <div id="rate"></div>
       <button class="btn soft save" id="save"></button>
     </div>
   </dialog>
@@ -855,9 +1202,9 @@
     // Phim đầu tiên trong mảng là phim nổi bật ở đầu trang.
     const MOVIES = [
       {
-        trailer: "kxFh_KE89UQtrHTO", teaser: "By70JIaBD2gAU4cD", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước",
+        hero: true, trailer: "0HwDE0HXbqc", teaser: "yBUI5HEu8NQ", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước",
         desc: "Một thiếu niên đang yêu lên kế hoạch chinh phục chàng trai được ngưỡng mộ nhất trường bằng cách thay đổi mái tóc xoăn thành thẳng — cho đến khi một học sinh mới chuyển đến làm thay đổi mọi thứ.",
-        credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
+        credit: "“Love Untangled” © Netflix."
       },
       {
         yt: "eRsGyueVLvQ", title: "Sintel", year: 2010, min: 15, genre: "Giả tưởng, Phiêu lưu, Chính kịch",
@@ -875,7 +1222,7 @@
         credit: "“Tears of Steel” © Blender Foundation, mango.blender.org, CC BY 3.0"
       },
       {
-        yt: "P2aqQUS41KGoWI7L", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
+        yt: "OHOpb2fS-cM", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
         desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
         credit: "“Tears of Steel - 4k version (in HD)” © Blender Foundation, ttearsofsteel.org, CC BY 3.0"
       },
@@ -895,81 +1242,75 @@
         credit: "“Spring” © Blender Foundation, cloud.blender.org/spring, CC BY 4.0"
       },
       {
-        yt: "OfpLBqiEVlyiuypK", trailer: "2JZK_PI3xqqWpZPA", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
+        yt: "n6BvlDdH84E", trailer: "1pZcWrsqg5E", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
         desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những 'quái vật' đáng sợ đang rình rập và tấn công mình.",
         credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License, All Rights Reserved"
       },
       {
-        trailer: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
+        trailer: "39h7ZJbRcsw", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
+        desc: "Xoay quanh hành trình sinh tồn của một cặp đôi gia đình kỳ lạ (một nhân vật liên quan đến robot/máy móc và một đứa trẻ hoặc sinh vật nhỏ) trong thế giới hoang dã mới. Cuộc phiêu lưu đưa họ vượt qua nhiều hiểm nguy, khám phá những điều kỳ diệu và trải qua sự thay đổi sâu sắc từ bên trong.",
         credit: "“OVERGROWN” © Blender Foundation, studio.blender.org, CC BY 4.0"
       },
       {
-        yt: "iuRegSnmqhLIJFpz", title: "SINGULARITY", year: 2026, min: 7, genre: "Hoạt hình, Phiêu lưu, Giả tưởng",
+        yt: "l5OZu-IrXpw", title: "SINGULARITY", year: 2026, min: 7, genre: "Hoạt hình, Phiêu lưu, Giả tưởng",
         desc: "Lấy bối cảnh ở thời kỳ sơ khai xa xưa của vũ trụ, khi các vì sao và thiên hà còn rất trẻ. Một sinh vật sống đơn độc, kỳ lạ, hình dạng giống như một tinh thể, đang lang thang trong không gian vô tận. Nó tìm kiếm một nơi để tồn tại và phát triển.",
         credit: "“SINGULARITY” © Blender Foundation, studio.blender.org, CC BY 4.0"
       },
       {
-        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
-      },
-      {
-        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
-      },
-      {
-        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
-      },
-      {
-        yt: "gpgRCZTQuaDU-TyF", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 4.0"
+        trailer: "4ECAaQkNAbc", teaser: "Ti5ymnPxSd0", title: "When Life Gives You Tangerines", year: 2025, min: 0, runtime: "49–85 phút/tập", type: "bo", genre: "Lãng mạn, Đời sống, Chính kịch",
+        desc: "Bộ phim kể về cuộc đời phiêu lưu và những thử thách của Ae-sun, một cô gái nghèo sinh ra ở Jeju năm 1951, mang ước mơ trở thành nhà thơ, và Gwan-sik, một chàng trai trẻ luôn trân trọng và yêu thương cô.",
+        credit: "“When Life Gives You Tangerines” © Netflix."
       },
     ];
+
+    // Lấy mã video 11 ký tự từ link hoặc từ mã. Mã sai độ dài thì bỏ trống để trang không bị lỗi.
+    function ytId(v, where) {
+      if (!v) return "";
+      const m = String(v).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/);
+      const id = m ? m[1] : String(v).trim();
+      if (/^[\w-]{11}$/.test(id)) return id;
+      console.warn(`Mã video sai ở "${where}": "${v}" (phải đúng 11 ký tự, nằm ngay sau youtu.be/ hoặc v=)`);
+      return "";
+    }
+    MOVIES.forEach(m => { m.yt = ytId(m.yt, m.title); m.trailer = ytId(m.trailer, m.title + " (trailer)"); m.teaser = ytId(m.teaser, m.title + " (teaser)"); });
+    const movieKey = m => `${m.title}|${m.year}`;
+    const genresOf = m => String(m.genre || "").split(",").map(x => x.trim()).filter(Boolean);
 
     const $ = s => document.querySelector(s);
     const hq = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
-    const meta = m => `${m.year} · ${m.min} phút · ${m.genre}`;
-    const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const meta = m => `${m.year}${(m.totalEps || (m.episodes && m.episodes.length)) ? ` · ${m.totalEps || m.episodes.length} tập` : (m.runtime ? ` · ${m.runtime}` : m.min ? ` · ${m.min} phút` : "")} · ${m.genre}`; const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z"/></svg>';
     const KINDS = { full: "Phim đầy đủ", trailer: "Trailer", teaser: "Teaser" };
     let cur = 0, lastFocus = null;
 
     function renderBillboard() {
-      const m = MOVIES[0];
+      let h = MOVIES.findIndex(m => m.hero);                    // phim có hero: true
+      if (h < 0) h = MOVIES.findIndex(m => m.yt || m.trailer);  // không có thì lấy phim đầu tiên có video
+      if (h < 0) h = 0;
+      const m = MOVIES[h];
       if (!m) return;
-
-      const MAIN_BANNER = "https://i-giaitri.vnecdn.net/2025/09/11/love-untangled-movie-2024-1757-5146-4644-1757582867.jpg";
-      const bannerSrc = m.banner || MAIN_BANNER;
-
+      const vid = m.yt || m.trailer || m.teaser;
+      const src = m.banner || (vid ? `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg` : "");
+      const tr = m.trailer ? "trailer" : (m.teaser ? "teaser" : "");
+      const btnPlay = m.yt ? `<button class="btn main" data-i="${h}" data-k="full">${PLAY} Phát</button>` : "";
+      const btnTr = tr ? `<button class="btn ${m.yt ? "soft" : "main"}" data-i="${h}" data-k="${tr}">${m.yt ? "" : PLAY} Xem ${tr}</button>` : "";
       $("#billboard").innerHTML = `
-    <img 
-      src="${esc(bannerSrc)}" 
-      alt="${esc(m.title)}" 
-      loading="eager"
-      onerror="this.onerror=null;this.src='${esc(hq(m.yt))}';"
-    >
+    ${src ? `<img src="${esc(src)}" alt="" loading="eager" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${esc(hq(vid))}'}">` : ""}
     <div class="bb-body">
       <h1>${esc(m.title)}</h1>
       <div class="meta">${meta(m)}</div>
       <p>${esc(m.desc)}</p>
-      <div class="btns">
-        <button class="btn main" data-i="0" data-k="full">${PLAY} Phát</button>
-        <button class="btn soft" data-i="0" data-k="trailer">Xem trailer</button>
-      </div>
-    </div>
-  `;
+      <div class="btns">${btnPlay}${btnTr}</div>
+    </div>`;
     }
 
     function cardHTML(i, k) {
-      const m = MOVIES[i], id = k === "full" ? m.yt : (m[k] || m.yt);
+      const m = MOVIES[i];
+      if (k === "full" && !m.yt) k = m.trailer ? "trailer" : (m.teaser ? "teaser" : "full");
+      const id = k === "full" ? m.yt : (m[k] || m.yt);
       return `<button class="card" data-i="${i}" data-k="${k}">
-    <div class="thumb"><img src="${hq(id)}" alt="" loading="lazy" onerror="this.remove()">
+    <div class="thumb">${id ? `<img src="${hq(id)}" alt="" loading="lazy" onerror="this.remove()">` : ""}
       ${k === "full" ? "" : `<span class="tag">${KINDS[k]}</span>`}
       <span class="play"><i>${PLAY}</i></span>
       <div class="cap"><b>${esc(m.title)}</b><span>${meta(m)}</span></div>
@@ -978,11 +1319,11 @@
 
     function renderRows() {
       const all = MOVIES.map((_, i) => [i, "full"]);
-      const genres = [...new Set(MOVIES.map(m => m.genre))];
+      const genres = [...new Set(MOVIES.flatMap(genresOf))];
       const rows = [
         { id: "phim", title: "Mới thêm trên Rapflix", items: all },
-        ...genres.map(g => ({ title: g, items: all.filter(([i]) => MOVIES[i].genre === g) })),
-        { id: "clips", title: "Trailer và teaser", items: MOVIES.flatMap((_, i) => [[i, "trailer"], [i, "teaser"]]) }
+        ...genres.map(g => ({ title: g, items: all.filter(([i]) => genresOf(MOVIES[i]).includes(g)) })),
+        { id: "clips", title: "Trailer và teaser", items: MOVIES.flatMap((m, i) => ["trailer", "teaser"].filter(k => m[k]).map(k => [i, k])) }
       ];
       $("#rows").innerHTML = rows.map(r => `
     <section class="row" ${r.id ? `id="${r.id}"` : ""}>
@@ -1027,7 +1368,7 @@
       $("#save").textContent = on ? "♥ Đã lưu trong Thư Viện" : "♡ Lưu vào Thư Viện";
     }
     function renderGenreMenu() {
-      const btns = [...new Set(MOVIES.map(m => m.genre))]
+      const btns = [...new Set(MOVIES.flatMap(genresOf))]
         .map(g => `<button data-genre="${esc(g)}">${esc(g)}</button>`).join("");
       $("#genre-menu").innerHTML = btns;
       $("#rows").insertAdjacentHTML("afterbegin", `<div class="chips">${btns}</div>`);
@@ -1041,7 +1382,7 @@
         $("#player").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(m.title)} – ${KINDS[kind]}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       } else {
         const word = KINDS[kind].toLowerCase(), q = encodeURIComponent(`${m.title} ${word}`);
-        $("#player").innerHTML = `<div class="nolink"><p>Chưa có ${word} cho phim này trong trang.</p><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Tìm ${word} của ${esc(m.title)} trên YouTube</a></div>`;
+        $("#player").innerHTML = kind === "full" ? `<div class="nolink"><p>Phim này chưa có bản xem trong trang.</p></div>` : `<div class="nolink"><p>Chưa có ${word} cho phim này trong trang.</p><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Tìm ${word} của ${esc(m.title)} trên YouTube</a></div>`;
       }
     }
 
@@ -1067,7 +1408,7 @@
       const gn = e.target.closest("[data-genre]");
       if (gn) {
         resetSearch(); document.activeElement.blur();
-        showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => MOVIES[i].genre === gn.dataset.genre), ""); scrollTo(0, 0); return;
+        showList(`Thể loại: ${gn.dataset.genre}`, MOVIES.map((m, i) => i).filter(i => genresOf(MOVIES[i]).includes(gn.dataset.genre)), ""); scrollTo(0, 0); return;
       }
       if (e.target.closest("#save")) {
         const k = movieKey(MOVIES[cur]);
@@ -1090,6 +1431,231 @@
 
     renderBillboard(); renderRows(); renderGenreMenu();
   </script>
+
+  <script>
+    // ===== Tính năng mở rộng: tài khoản, thư viện, đánh giá, thời gian xem, bộ lọc, thông báo =====
+    // LƯU Ý: dữ liệu lưu trong trình duyệt của từng người (localStorage), không có máy chủ.
+    (() => {
+      const NOW = new Date().getFullYear(), ADMIN = "hbnghi0404@gmail.com";
+      // Thông tin thêm cho từng phim (theo tên). Muốn sửa thì sửa ở đây hoặc ghi thẳng vào khối phim.
+      // Trường dùng được: country, quality ("HD" | "4K" | "8K"), type ("le" | "bo"), pop (số), added ("2026-11-30"),
+      // critic: { score: 8.1, source: "IMDb", url: "https://..." }  <- điểm từ trang uy tín, tự điền theo nguồn thật
+      const EXTRA = {
+        "Sintel": { country: "Hà Lan", type: "le" }, "Big Buck Bunny": { country: "Hà Lan", type: "le " }, "Tears of Steel": { country: "Hà Lan", type: "le" },
+        "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le" }, "Elephants Dream": { country: "Hà Lan", type: "le" },
+        "Cosmos Laundromat: First Cycle": { country: "Hà Lan", type: "le" }, "Spring": { country: "Hà Lan", type: "le" },
+        "OVERGROWN": { country: "Hà Lan", type: "le" }, "SINGULARITY": { country: "Hà Lan", type: "le" }, "Love Untangled": { country: "Hàn Quốc", type: "le" },
+        "When Life Gives You Tangerines": { country: "Hà Lan", type: "bo" }, "Opened": { country: "Thái Lan", type: "le" }
+      };
+      MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = m.type || "le"; });
+
+      // ---- lưu trữ
+      const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
+      let users = LS.get("rf_users", {}), me = LS.get("rf_me", null);
+      if (me && !users[me]) me = null;
+      const uid = () => me || "guest";
+      const data = (u = uid()) => Object.assign({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } }, LS.get("rf_d_" + u, {}));
+      const save = (d, u = uid()) => LS.set("rf_d_" + u, d);
+      const profile = () => me ? users[me] : { name: "Guest", avatar: "s0" };
+
+      // ---- mật khẩu: băm PBKDF2 + muối ngẫu nhiên (không lưu mật khẩu gốc)
+      const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+      const rnd = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+      const dig = async (pw, salt) => {
+        const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveBits"]);
+        return b64(await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(salt), c => c.charCodeAt(0)), iterations: 1e5, hash: "SHA-256" }, k, 256));
+      };
+
+      // ---- ảnh đại diện
+      const SAMPLES = [["🌸", "#ffd6e0"], ["🐱", "#ffe9b8"], ["🌙", "#d9d4ff"], ["⭐", "#c9f0e4"], ["☁️", "#cfe6ff"]];
+      const av = a => a && a.startsWith("data:image/") ? `<img src="${a}" alt="">` : `<span style="background:${(SAMPLES[+String(a || "s0").slice(1)] || SAMPLES[0])[1]}">${(SAMPLES[+String(a || "s0").slice(1)] || SAMPLES[0])[0]}</span>`;
+      const head = () => { $("#acct").innerHTML = av(profile().avatar); $("#acct").title = profile().name; };
+      const fmt = s => { s = Math.round(s); return `${Math.floor(s / 3600)} giờ ${Math.floor(s % 3600 / 60)} phút ${s % 60} giây`; };
+
+      // ---- hộp thoại tài khoản
+      document.body.insertAdjacentHTML("beforeend", '<dialog id="acctDlg" aria-label="Tài khoản"><button class="close" id="acctX" aria-label="Đóng">×</button><div id="acctBody"></div></dialog>');
+      const dlg = $("#acctDlg");
+      const stats = () => { const t = data().time; return `<div class="stats"><b>Thời gian xem</b><p>Tổng: ${fmt(t.full + t.trailer + t.teaser)}</p><p>Phim: ${fmt(t.full)}</p><p>Trailer: ${fmt(t.trailer)}</p><p>Teaser: ${fmt(t.teaser)}</p></div>`; };
+      function drawAcct(tab = "in", msg = "") {
+        const p = profile();
+        $("#acctBody").innerHTML = me ? `
+      <div class="bigav">${av(p.avatar)}</div>
+      <h3>${esc(p.name)}${me === ADMIN ? '<span class="role">Admin</span>' : ""}</h3>
+      <p>${esc(me)}</p>
+      <form id="fName"><input type="text" name="n" value="${esc(p.name)}" maxlength="30" aria-label="Tên người dùng"><button class="btn soft" type="submit">Lưu tên</button></form>
+      <p style="margin-top:12px">Ảnh đại diện (chọn ảnh mẫu hoặc tải ảnh của bạn)</p>
+      <div class="avpick">${SAMPLES.map((s, i) => `<button data-av="s${i}" class="${p.avatar === "s" + i ? "on" : ""}" aria-label="Ảnh mẫu ${i + 1}"><span style="background:${s[1]}">${s[0]}</span></button>`).join("")}<label title="Tải ảnh từ thiết bị">+<input type="file" accept="image/*" id="upl" hidden></label></div>
+      ${stats()}
+      <button class="btn soft" data-go="lib">Thư Viện của tôi</button>
+      <button class="btn main" id="logout">Đăng xuất</button>
+      <div id="amsg">${msg}</div>` : `
+      <h3>Bạn đang là Guest</h3>
+      <p>Đăng nhập để lưu Yêu thích, Đã xem, điểm đánh giá và thời gian xem.</p>
+      <div class="tabsx"><button class="chip2 ${tab === "in" ? "on" : ""}" data-tab2="in">Đăng nhập</button><button class="chip2 ${tab === "up" ? "on" : ""}" data-tab2="up">Đăng ký</button></div>
+      ${tab === "in" ? `<form id="fIn"><input type="email" name="e" placeholder="Gmail" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn main" type="submit">Đăng nhập</button></form>`
+          : `<form id="fUp"><input type="text" name="n" placeholder="Tên người dùng" maxlength="30" autocomplete="username" required><input type="email" name="e" placeholder="Gmail" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="new-password" required><input type="password" name="p2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required><button class="btn main" type="submit">Tạo tài khoản</button></form>`}
+      <p class="note" style="margin-top:10px">Hãy đặt mật khẩu riêng cho trang này, đừng dùng mật khẩu Gmail của bạn.</p>
+      ${stats()}<div id="amsg">${msg}</div>`;
+      }
+      const openAcct = (tab) => { drawAcct(tab); if (!dlg.open) dlg.showModal(); };
+      const after = () => { head(); drawAcct(); renderRate?.(); renderBell(); renderSave(); };
+      $("#acct").addEventListener("click", () => openAcct());
+      $("#acctX").addEventListener("click", () => dlg.close());
+      dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+      dlg.addEventListener("submit", async e => {
+        e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); let err = "";
+        try {
+          if (f.id === "fName") { const n = v.n.trim(); if (n.length < 2) return drawAcct("", "Tên cần ít nhất 2 ký tự."); users[me].name = n; LS.set("rf_users", users); return after(); }
+          const email = (v.e || "").trim().toLowerCase();
+          if (f.id === "fIn") {
+            const u = users[email];
+            if (!u || await dig(v.p, u.salt) !== u.hash) err = "Sai Gmail hoặc mật khẩu.";
+          } else if (f.id === "fUp") {
+            if (v.n.trim().length < 2) err = "Tên người dùng cần ít nhất 2 ký tự.";
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "Gmail không hợp lệ.";
+            else if (v.p.length < 8) err = "Mật khẩu cần ít nhất 8 ký tự.";
+            else if (v.p !== v.p2) err = "Mật khẩu nhập lại không khớp.";
+            else if (users[email]) err = "Gmail này đã được đăng ký.";
+            else { const salt = rnd(); users[email] = { name: v.n.trim(), salt, hash: await dig(v.p, salt), avatar: "s0" }; LS.set("rf_users", users); }
+          }
+          if (err) return drawAcct(f.id === "fUp" ? "up" : "in", err);
+          me = email; LS.set("rf_me", me); after();
+        } catch { drawAcct(f.id === "fUp" ? "up" : "in", "Trình duyệt này không hỗ trợ đăng nhập an toàn. Hãy mở trang bằng https."); }
+      });
+      dlg.addEventListener("click", e => {
+        const t = e.target.closest("[data-tab2]"); if (t) return drawAcct(t.dataset.tab2);
+        const a = e.target.closest("[data-av]"); if (a && me) { users[me].avatar = a.dataset.av; LS.set("rf_users", users); return after(); }
+        if (e.target.closest("#logout")) { me = null; LS.set("rf_me", null); return after(); }
+        if (e.target.closest("[data-go]")) dlg.close();
+      });
+      dlg.addEventListener("change", e => {
+        if (e.target.id !== "upl" || !e.target.files[0] || !me) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const i = new Image(); i.onload = () => {
+            const c = document.createElement("canvas"); c.width = c.height = 160; const s = Math.min(i.width, i.height);
+            c.getContext("2d").drawImage(i, (i.width - s) / 2, (i.height - s) / 2, s, s, 0, 0, 160, 160);
+            users[me].avatar = c.toDataURL("image/jpeg", .85); LS.set("rf_users", users); after();
+          }; i.src = r.result;
+        };
+        r.readAsDataURL(e.target.files[0]);
+      });
+
+      // ---- yêu thích / đã xem / Thư Viện
+      renderSave = function () { const on = data().fav.includes(movieKey(MOVIES[cur])); $("#save").textContent = on ? "♥ Đã lưu trong Yêu thích" : "♡ Lưu vào Yêu thích"; };
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#save")) return;
+        e.stopImmediatePropagation();
+        const d = data(), k = movieKey(MOVIES[cur]);
+        d.fav = d.fav.includes(k) ? d.fav.filter(x => x !== k) : [...d.fav, k]; save(d); renderSave();
+      }, true);
+      const idxIn = keys => MOVIES.map((m, i) => i).filter(i => keys.includes(movieKey(MOVIES[i])));
+      const _sl = showList; showList = function (...a) { $("#r-tools").innerHTML = ""; _sl(...a); };
+      showLib = function (tab = "fav") {
+        resetSearch(); const d = data();
+        showList(tab === "seen" ? "Đã xem" : "Yêu thích", idxIn(tab === "seen" ? d.seen : d.fav), tab === "seen" ? "Bạn chưa xem phim nào." : "Chưa có phim yêu thích. Mở một phim rồi bấm Lưu vào Yêu thích.");
+        $("#r-tools").innerHTML = `<button class="chip2 ${tab === "fav" ? "on" : ""}" data-lib="fav">♥ Yêu thích</button><button class="chip2 ${tab === "seen" ? "on" : ""}" data-lib="seen">Đã xem</button>`;
+        scrollTo(0, 0);
+      };
+
+      // ---- đánh giá (thang 10): chuyên môn + người xem
+      const agg = m => {
+        const k = movieKey(m); let n = 0, sum = 0, seen = 0, fav = 0;
+        for (const key of Object.keys(localStorage)) if (key.startsWith("rf_d_")) { const d = data(key.slice(5)); if (d.rate[k]) { n++; sum += d.rate[k]; } if (d.seen.includes(k)) seen++; if (d.fav.includes(k)) fav++; }
+        return { n, avg: n ? sum / n : 0, seen, fav };
+      };
+      function renderRate() {
+        const m = MOVIES[cur], a = agg(m), mine = data().rate[movieKey(m)] || 0, c = m.critic;
+        const src = c && c.source ? (/^https?:\/\//.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source)) : "";
+        $("#rate").innerHTML = `<div class="rate-row"><span>Chuyên môn: <b>${c && c.score != null ? c.score + "/10" : "Chưa có"}</b> ${src}</span><span>Người xem: <b>${a.n ? a.avg.toFixed(1) + "/10 (" + a.n + " lượt)" : "Chưa có"}</b></span></div>
+      <div class="stars" role="group" aria-label="Chấm điểm từ 1 đến 10">${[...Array(10)].map((_, i) => `<button data-star="${i + 1}" class="${i < mine ? "on" : ""}" aria-label="${i + 1} điểm">★</button>`).join("")}</div>
+      <div class="rate-row"><span>${mine ? "Bạn chấm: " + mine + "/10" : "Bấm sao để chấm điểm"}${me ? "" : " (Guest: lưu trong trình duyệt này)"}</span></div>`;
+      }
+      window.renderRate = renderRate;
+      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); };
+      // ---- đo thời gian xem bằng YouTube IFrame API
+      let tick = 0, wk = "full";
+      const flush = () => { if (tick) { const d = data(); d.time[wk] += (Date.now() - tick) / 1000; save(d); tick = 0; } };
+      const _sk = showKind;
+      let ep = 0;
+      $("#tabs").insertAdjacentHTML("afterend", '<div id="eps" class="tabs"></div>');
+      showKind = function (kind) {
+        flush();
+        const m = MOVIES[cur], eps = m.episodes || [], real = m.yt;
+        if (eps.length) m.yt = ytId(eps[Math.min(ep, eps.length - 1)].yt, m.title);
+        _sk(kind); m.yt = real;
+        $("#eps").innerHTML = eps.length && kind === "full"
+          ? eps.map((x, i) => `<button class="tab" data-ep="${i}" aria-selected="${i === ep}">${esc(x.name || "Tập " + (i + 1))}</button>`).join("")
+          : "";
+      };
+      $("#modal").addEventListener("close", flush);
+      addEventListener("pagehide", flush);
+      document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+
+      // ---- thông báo phim mới
+      const isNew = m => m.year >= NOW || (m.added && Date.now() - new Date(m.added) < 2592e6);
+      function renderBell() {
+        const seen = LS.get("rf_n_" + uid(), []), list = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i]));
+        const unread = list.filter(i => !seen.includes(movieKey(MOVIES[i]))).length;
+        $("#bdot").hidden = !unread; $("#bdot").textContent = unread;
+        $("#bellP").innerHTML = `<h4>Phim mới ra</h4>` + (list.length ? list.map(i => {
+          const m = MOVIES[i], id = m.yt || m.trailer;
+          return `<button data-i="${i}" data-k="${m.yt ? "full" : "trailer"}">${id ? `<img src="${hq(id)}" alt="" onerror="this.remove()">` : ""}<span><b>${esc(m.title)}</b><br><span class="meta">${m.year}</span> ${seen.includes(movieKey(m)) ? "" : '<span class="new">Mới</span>'}</span></button>`;
+        }).join("") : '<p class="note">Chưa có phim mới.</p>');
+      }
+      $("#bell").addEventListener("click", () => {
+        const p = $("#bellP"); p.hidden = !p.hidden;
+        if (!p.hidden) { LS.set("rf_n_" + uid(), MOVIES.filter(isNew).map(movieKey)); $("#bdot").hidden = true; }
+      });
+      document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
+
+      // ---- bộ lọc, Phim lẻ / Phim bộ
+      let F = {};
+      const opt = (v, l, c) => `<option value="${esc(String(v))}"${String(v) === String(c) ? " selected" : ""}>${esc(String(l))}</option>`;
+      const uniq = f => [...new Set(MOVIES.flatMap(f))].filter(Boolean);
+      function drawFilter() {
+        $("#r-tools").innerHTML = `<div class="filters">
+      <select data-f="type" aria-label="Loại phim">${opt("", "Tất cả loại", F.type)}${opt("le", "Phim lẻ", F.type)}${opt("bo", "Phim bộ", F.type)}</select>
+      <select data-f="genre" aria-label="Thể loại">${opt("", "Thể loại", F.genre)}${uniq(genresOf).map(g => opt(g, g, F.genre)).join("")}</select>
+      <select data-f="country" aria-label="Quốc gia">${opt("", "Quốc gia", F.country)}${uniq(m => [m.country]).map(g => opt(g, g, F.country)).join("")}</select>
+      <select data-f="quality" aria-label="Chất lượng">${opt("", "Chất lượng", F.quality)}${["HD", "4K", "8K"].map(g => opt(g, g, F.quality)).join("")}</select>
+      <select data-f="year" aria-label="Năm phát hành">${opt("", "Năm phát hành", F.year)}${uniq(m => [m.year]).sort((a, b) => b - a).map(y => opt(y, y, F.year)).join("")}</select>
+      <select data-f="sort" aria-label="Sắp xếp">${opt("new", "Mới ra lò", F.sort)}${opt("pop", "Phổ biến", F.sort)}</select></div>`;
+        const pop = i => { const a = agg(MOVIES[i]); return (MOVIES[i].pop || 0) + a.seen + a.n + a.fav; };
+        const L = MOVIES.map((m, i) => i).filter(i => {
+          const m = MOVIES[i];
+          return (!F.type || m.type === F.type) && (!F.genre || genresOf(m).includes(F.genre)) && (!F.country || m.country === F.country) && (!F.quality || m.quality === F.quality) && (!F.year || String(m.year) === F.year);
+        });
+        L.sort((a, b) => (F.sort === "pop" ? pop(b) - pop(a) : 0) || MOVIES[b].year - MOVIES[a].year);
+        $("#r-grid").innerHTML = L.length ? L.map(i => cardHTML(i, "full")).join("") : `<p class="empty">${F.type === "bo" ? "Chưa có phim bộ nào. Thêm type: \"bo\" vào khối phim để hiện ở đây." : "Không có phim khớp bộ lọc."}</p>`;
+      }
+      function openFilter(type) {
+        F = { type: type || "", genre: "", country: "", quality: "", year: "", sort: "new" };
+        resetSearch(); showList(type === "bo" ? "Phim Bộ" : type === "le" ? "Phim Lẻ" : "Lọc phim", [], ""); drawFilter(); scrollTo(0, 0);
+      }
+      document.addEventListener("click", e => {
+        const pe = e.target.closest("[data-ep]"); if (pe) { ep = +pe.dataset.ep; return showKind("full"); }
+        const t = e.target.closest("[data-type]"); if (t) return openFilter(t.dataset.type);
+        if (e.target.closest("[data-filter]")) return openFilter("");
+        const l = e.target.closest("[data-lib]"); if (l) return showLib(l.dataset.lib);
+        const s = e.target.closest("[data-star]");
+        if (s) { const d = data(), k = movieKey(MOVIES[cur]), n = +s.dataset.star; if (d.rate[k] === n) delete d.rate[k]; else d.rate[k] = n; save(d); renderRate(); }
+      });
+      document.addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f) { F[f] = e.target.value; drawFilter(); } });
+
+      // ---- hàng "Phim mới ra" trên trang chủ
+      const _rr = renderRows;
+      renderRows = function () {
+        _rr(); const n = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i])); if (!n.length) return;
+        $("#rows").insertAdjacentHTML("afterbegin", `<section class="row" id="moi"><h2>Phim mới ra ${NOW}</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">${n.map(i => cardHTML(i, MOVIES[i].yt ? "full" : "trailer")).join("")}</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>`);
+      };
+      renderRows(); renderGenreMenu();
+      $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
+      head(); renderBell();
+    })();
+  </script>
+  <script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 
 </html>
