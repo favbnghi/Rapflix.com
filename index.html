@@ -1282,9 +1282,14 @@
         credit: "“If Wishes Could Kill” © Netflix."
       },
       {
-        trailer: "SYF0MxHVAR0", teaser: "gJLy8HVRQus", title: "The Great Flood", year: 2025, min: 108, type: "bo", genre: "Khoa học viễn tưởng, Sinh hoạt, Chính kịch",
+        trailer: "SYF0MxHVAR0", teaser: "gJLy8HVRQus", title: "The Great Flood", year: 2025, min: 108, type: "le", genre: "Khoa học viễn tưởng, Sinh hoạt, Chính kịch",
         desc: "Một người mẹ và con trai đang vật lộn để sống sót sau khi một trận sóng thần nhấn chìm tòa nhà chung cư của họ.",
         credit: "“The Great Flood” © Netflix."
+      },
+      {
+        trailer: "wl7uj7n7DoY", title: "The Body", year: 2026, runtime: "? phút/tập", type: "bo", genre: "Trưởng thành, Tâm lý, Kinh dị",
+        desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang , uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan , trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê , những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
+        credit: "“The Body” © Netflix."
       },
     ];
 
@@ -1466,13 +1471,13 @@
       // Trường dùng được: country, quality ("HD" | "4K" | "8K"), type ("le" | "bo"), pop (số), added ("2026-11-30"),
       // critic: { score: 8.1, source: "IMDb", url: "https://..." }  <- điểm từ trang uy tín, tự điền theo nguồn thật
       const EXTRA = {
-        "Sintel": { country: "Hà Lan", type: "le" }, "Big Buck Bunny": { country: "Hà Lan", type: "le " }, "Tears of Steel": { country: "Hà Lan", type: "le" },
-        "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le" }, "Elephants Dream": { country: "Hà Lan", type: "le" },
-        "Cosmos Laundromat: First Cycle": { country: "Hà Lan", type: "le" }, "Spring": { country: "Hà Lan", type: "le" },
-        "OVERGROWN": { country: "Hà Lan", type: "le" }, "SINGULARITY": { country: "Hà Lan", type: "le" }, "Love Untangled": { country: "Hàn Quốc", type: "le" },
-        "When Life Gives You Tangerines": { country: "Hàn Quốc", type: "bo" }, "Opened": { country: "Thái Lan", type: "le" },
-        "CEREAL!": { country: "Canada", type: "le" }, "Monitor": { country: "Mỹ", type: "le" }, "TIME FILES": { country: "Philippines", type: "le" },
-        "If Wishes Could Kill": { country: "Hàn Quốc", type: "bo" }, "The Great Flood": { country: "Hàn Quốc", type: "le", score: 8.1, },
+        "Sintel": { country: "Hà Lan", type: "le", score: 7.4 }, "Big Buck Bunny": { country: "Hà Lan", type: "le ", score: 6.4 }, "Tears of Steel": { country: "Hà Lan", type: "le", score: 5.5 },
+        "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le", score: 5.5 }, "Elephants Dream": { country: "Hà Lan", type: "le", score: 5.6 },
+        "Cosmos Laundromat: First Cycle": { country: "Hà Lan", type: "le", score: 6.8 }, "Spring": { country: "Hà Lan", type: "le", score: 7.2 },
+        "OVERGROWN": { country: "Hà Lan", type: "le" }, "SINGULARITY": { country: "Hà Lan", type: "le" }, "Love Untangled": { country: "Hàn Quốc", type: "le", score: 7.0 },
+        "When Life Gives You Tangerines": { country: "Hàn Quốc", type: "bo", score: 9.0 }, "Opened": { country: "Thái Lan", type: "le", score: 5.8 },
+        "CEREAL!": { country: "Canada", type: "le" }, "Monitor": { country: "Mỹ", type: "le", score: 6.2 }, "TIME FILES": { country: "Philippines", type: "le" },
+        "If Wishes Could Kill": { country: "Hàn Quốc", type: "bo", score: 7.0 }, "The Great Flood": { country: "Hàn Quốc", type: "le", score: 5.4, }, "The Body": { country: "Mỹ", type: "bo", score: 7.3, },
       };
       MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = m.type || "le"; });
 
