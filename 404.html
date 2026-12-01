@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f111a">
+<meta name="color-scheme" content="dark">
+<title>Không tìm thấy trang – Rapflix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Trang này tự chứa mọi thứ (CSS nằm ngay đây) vì khi gõ sai đường dẫn sâu, file CSS riêng sẽ không tìm thấy được. */
+:root{--bg:#0f111a;--text:#fff4f7;--muted:#c9b8c4;--pink:#ffb7cb;--pink-deep:#ff9db9;--pink-ink:#4a1630;
+  --display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{min-height:100dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));
+  background:radial-gradient(900px 500px at 50% -10%,rgba(255,183,203,.14),transparent),var(--bg);color:var(--text);font:400 16px/1.6 var(--body);text-align:center}
+main{max-width:460px}
+.logo{display:inline-flex;align-items:center;gap:8px;font:800 28px/1 var(--display);color:var(--pink);text-decoration:none;margin-bottom:28px}
+.logo svg{width:26px;height:26px;fill:var(--pink)}.logo circle{fill:#ff7aa2}
+.code{font:800 clamp(96px,26vw,150px)/.9 var(--display);color:var(--pink);letter-spacing:-.02em}
+h1{font:800 clamp(24px,5vw,32px)/1.2 var(--display);margin:10px 0 8px}
+p{color:var(--muted);margin-bottom:26px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;text-decoration:none}
+.main{background:var(--pink);color:var(--pink-ink)}.main:hover{background:var(--pink-deep)}
+.soft{background:rgba(255,244,247,.12);color:var(--text)}.soft:hover{background:rgba(255,244,247,.2)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:999px}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="/" data-root><svg viewBox="0 0 24 24" aria-hidden="true"><defs><path id="petal" d="M12 12C8.6 9.6 8.2 4.8 10.4 2.4L12 4.1l1.6-1.7C15.8 4.8 15.4 9.6 12 12z"/></defs><use href="#petal"/><use href="#petal" transform="rotate(72 12 12)"/><use href="#petal" transform="rotate(144 12 12)"/><use href="#petal" transform="rotate(216 12 12)"/><use href="#petal" transform="rotate(288 12 12)"/><circle cx="12" cy="12" r="1.7"/></svg>Rapflix</a>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>Trang này đã lạc mất rồi</h1>
+  <p>Đường dẫn bạn mở không tồn tại, hoặc phim và trang đó đã được chuyển đi.</p>
+  <div class="btns">
+    <a class="btn main" href="/" data-root>Về trang chủ</a>
+    <a class="btn soft" href="/" data-root data-hash="#phim">Xem danh sách phim</a>
+  </div>
+</main>
+<script>
+  // Tìm đúng thư mục gốc của trang dù người dùng gõ sai ở cấp sâu đến đâu:
+  // trên github.io (trang dự án) gốc là /ten-repo/, còn với tên miền riêng thì gốc là /.
+  (() => {
+    const root = location.hostname.endsWith("github.io") ? "/" + (location.pathname.split("/")[1] || "") + "/" : "/";
+    document.querySelectorAll("[data-root]").forEach(a => { a.href = root + (a.dataset.hash || ""); });
+    const i = document.createElement("link"); i.rel = "icon"; i.href = root + "icon.svg"; document.head.appendChild(i);
+  })();
+</script>
+<noscript><p style="margin-top:20px"><a href="/" style="color:#ffb7cb">Về trang chủ</a></p></noscript>
+</body>
+</html>
