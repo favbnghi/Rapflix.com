@@ -13,12 +13,12 @@
 const MOVIES = [
   // >>> THÊM PHIM MỚI: dán khối phim { ... }, vào NGAY DƯỚI dòng này (nhớ có dấu phẩy sau dấu }) <<<
   {
-    hero: true, yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình, Khoa học viễn tưởng, Hài đen",
+    hero: true, yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình, Khoa học viễn tưởng, Hài kịch đen",
     desc: "Franck, một chú cừu buồn chán, gặp một người bán hàng kỳ lạ và được đề nghị những cuộc đời khác để thử.",
     credit: "“Cosmos Laundromat” © Blender Foundation, gooseberry.blender.org, CC BY 4.0"
   },
   {
-    trailer: "0HwDE0HXbqc", teaser: "yBUI5HEu8NQ", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước",
+    trailer: "0HwDE0HXbqc", teaser: "yBUI5HEu8NQ", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước, Hài lãng mạn",
     desc: "Một thiếu niên đang yêu lên kế hoạch chinh phục chàng trai được ngưỡng mộ nhất trường bằng cách thay đổi mái tóc xoăn thành thẳng — cho đến khi một học sinh mới chuyển đến làm thay đổi mọi thứ.",
     credit: "“Love Untangled” © Netflix."
   },
@@ -108,7 +108,7 @@ const MOVIES = [
     credit: "“Doctor X: Mafia in White” © Netflix."
   },
   {
-    trailer: "LdezlX84py0", teaser: "eaoy7O0SCn0", title: "Teach You a Lesson", year: 2026, runtime: "52-72 phút/tập", type: "bo", genre: "Hành động, Học đường, Hài kịch",
+    trailer: "LdezlX84py0", teaser: "eaoy7O0SCn0", title: "Teach You a Lesson", year: 2026, runtime: "52-72 phút/tập", type: "bo", genre: "Hành động, Học đường, Hài hước",
     desc: "Trước tình trạng bạo lực học đường gia tăng và uy tín của giảng viên suy giảm, chính phủ Hàn Quốc thành lập Cục Bảo vệ Quyền Giáo dục (ERPB) theo Luật Bảo vệ Quyền Giáo viên, do Bộ trưởng Giáo dục Choi Gang-seok đứng đầu. Cục này được trao quyền pháp lý sử dụng mọi biện pháp, bao gồm cả vũ lực và áp lực tâm lý, để kỷ luật cả học sinh và giáo viên, cũng như cải cách hệ thống giáo dục. Thanh tra Na Hwa-jin của ERPB được cử đến nhiều cơ sở giáo dục khác nhau để phá bỏ các hệ thống phân cấp do học sinh hư hỏng thiết lập và giải quyết nạn tham nhũng trong quản lý. Cùng với điều tra viên lập dị Im Han-rim và sĩ quan đam mê công nghệ Bong Geun-dae, Hwa-jin sử dụng quyền miễn trừ được nhà nước cho phép để vô hiệu hóa các băng đảng học đường và lập lại trật tự.",
     credit: "“Teach You a Lesson” © Netflix."
   },
