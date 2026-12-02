@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Mỗi người chỉ đọc và ghi được hồ sơ của chính mình.
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Điểm chấm phim: ai cũng đọc được (để tính trung bình), chỉ chủ nhân mới ghi được phiếu của mình.
+    match /ratings/{id} {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['movie', 'uid', 'score', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && id.matches('.*__' + request.auth.uid)
+        && request.resource.data.movie is string
+        && request.resource.data.movie.size() < 200
+        && request.resource.data.score is int
+        && request.resource.data.score >= 1
+        && request.resource.data.score <= 10;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+  }
+}
