@@ -4,6 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f111a">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rapflix">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Rapflix – Kho xem phim lớn và phim ngắn miễn phí, hợp pháp</title>
   <meta name="description"
     content="Tuyển tập phim ngắn giấy phép mở (Creative Commons). Xem miễn phí, không quảng cáo.">
@@ -1088,6 +1097,134 @@
     #eps .tab {
       flex: none
     }
+
+    /* ===== Hợp mọi thiết bị ===== */
+    html {
+      -webkit-text-size-adjust: 100%
+    }
+
+    button,
+    a,
+    select {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .billboard {
+      height: min(82dvh, 760px)
+    }
+
+    .bb-body p {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .rail {
+      overscroll-behavior-x: contain
+    }
+
+    dialog {
+      max-height: calc(100dvh - 16px);
+      overflow-y: auto;
+      overscroll-behavior: contain
+    }
+
+    .player {
+      width: min(100%, calc(72dvh * 16 / 9));
+      margin-inline: auto
+    }
+
+    #acctDlg {
+      max-height: calc(100dvh - 24px)
+    }
+
+    header {
+      padding-top: env(safe-area-inset-top, 0px);
+      height: calc(68px + env(safe-area-inset-top, 0px))
+    }
+
+    @media (min-width:1600px) {
+      :root {
+        --pad: 72px
+      }
+    }
+
+    @media (hover:none) {
+
+      .card:hover,
+      .card:focus-visible {
+        transform: none
+      }
+
+      .card:hover .play {
+        opacity: 0
+      }
+    }
+
+    @media (pointer:coarse) {
+
+      .chip,
+      .chip2,
+      .tab,
+      .chips button,
+      select,
+      .dd-menu button,
+      .nolink a {
+        min-height: 44px
+      }
+
+      .avatar {
+        width: 40px;
+        height: 40px
+      }
+
+      .ibtn,
+      .close {
+        width: 44px;
+        height: 44px
+      }
+
+      .stars button {
+        font-size: 28px;
+        min-width: 30px;
+        min-height: 40px
+      }
+
+      .btn {
+        min-height: 48px
+      }
+    }
+
+    @media (max-width:600px) {
+      header:has(.search.open) .logo {
+        display: none
+      }
+
+      .search.open input {
+        width: min(200px, calc(100vw - 190px))
+      }
+    }
+
+    @media (max-height:520px) and (orientation:landscape) {
+      .billboard {
+        height: auto;
+        min-height: max(300px, 72dvh)
+      }
+
+      .bb-body h1 {
+        font-size: 40px
+      }
+
+      .bb-body p {
+        -webkit-line-clamp: 2
+      }
+
+      .rows {
+        margin-top: -30px
+      }
+    }
   </style>
 </head>
 
@@ -1179,6 +1316,7 @@
       được phát từ kênh YouTube chính thức của tác giả, trang này không lưu trữ video.
     </p>
     <p>Trang này không liên kết hay được bảo trợ bởi các tác giả nêu trên.</p>
+    <p><a href="privacy.html" style="color:var(--pink);text-decoration:underline">Chính sách quyền riêng tư</a></p>
   </footer>
 
   <dialog id="modal" aria-label="Trình phát phim">
@@ -1194,104 +1332,11 @@
     </div>
   </dialog>
 
+  <script src="movies.js"
+    onerror="document.body.innerHTML='<p style=&quot;padding:40px;font:16px sans-serif;color:#fff&quot;>Không tải được movies.js. Hãy tải file này lên cùng thư mục với index.html.</p>'"></script>
+  <script src="firebase-config.js"></script>
   <script>
-    // Thêm phim mới: copy một khối trong mảng này và đổi thông tin.
-    // "yt" là mã video YouTube của phim đầy đủ (phần sau v= trong đường link).
-    // "trailer" và "teaser" là mã video YouTube của trailer, teaser (tùy chọn).
-    // Để trống thì nút sẽ mở kết quả tìm kiếm trên YouTube.
-    // Phim đầu tiên trong mảng là phim nổi bật ở đầu trang.
-    const MOVIES = [
-      {
-        hero: true, yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình, Khoa học viễn tưởng, Hài đen",
-        desc: "Franck, một chú cừu buồn chán, gặp một người bán hàng kỳ lạ và được đề nghị những cuộc đời khác để thử.",
-        credit: "“Cosmos Laundromat” © Blender Foundation, gooseberry.blender.org, CC BY 4.0"
-      },
-      {
-        trailer: "0HwDE0HXbqc", teaser: "yBUI5HEu8NQ", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước",
-        desc: "Một thiếu niên đang yêu lên kế hoạch chinh phục chàng trai được ngưỡng mộ nhất trường bằng cách thay đổi mái tóc xoăn thành thẳng — cho đến khi một học sinh mới chuyển đến làm thay đổi mọi thứ.",
-        credit: "“Love Untangled” © Netflix."
-      },
-      {
-        yt: "eRsGyueVLvQ", title: "Sintel", year: 2010, min: 15, genre: "Giả tưởng, Phiêu lưu, Chính kịch",
-        desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-        credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
-      },
-      {
-        yt: "aqz-KE-bpKQ", title: "Big Buck Bunny", year: 2008, min: 10, genre: "Hoạt hình, Hài hước, Gia đình",
-        desc: "Chú thỏ khổng lồ hiền lành bị ba con gặm nhấm tinh nghịch chọc phá. Khi chúng đi quá xa, chú quyết định dạy cho chúng một bài học.",
-        credit: "“Big Buck Bunny” © Blender Foundation, peach.blender.org, CC BY 3.0"
-      },
-      {
-        yt: "R6MlUcmOul8", title: "Tears of Steel", year: 2012, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
-        desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
-        credit: "“Tears of Steel” © Blender Foundation, mango.blender.org, CC BY 3.0"
-      },
-      {
-        yt: "OHOpb2fS-cM", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
-        desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
-        credit: "“Tears of Steel - 4k version (in HD)” © Blender Foundation, ttearsofsteel.org, CC BY 3.0"
-      },
-      {
-        yt: "TLkA0RELQ1g", title: "Elephants Dream", year: 2006, min: 11, genre: "Khoa học viễn tưởng, Hoạt hình",
-        desc: "Hai nhân vật Proog và Emo khám phá một cỗ máy khổng lồ kỳ lạ. Bộ phim ngắn 3D đầu tiên được làm hoàn toàn bằng phần mềm mã nguồn mở.",
-        credit: "“Elephants Dream” © Blender Foundation, orange.blender.org, CC BY 2.5"
-      },
-      {
-        yt: "WhWc3b3KhnY", title: "Spring", year: 2019, min: 8, genre: "Giả tưởng, Hoạt hình, Phiêu lưu",
-        desc: "Một cô bé chăn cừu cùng chú chó của mình đối mặt với các linh hồn cổ xưa để mùa xuân có thể trở lại.",
-        credit: "“Spring” © Blender Foundation, cloud.blender.org/spring, CC BY 4.0"
-      },
-      {
-        yt: "n6BvlDdH84E", trailer: "1pZcWrsqg5E", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
-        desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những 'quái vật' đáng sợ đang rình rập và tấn công mình.",
-        credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License, All Rights Reserved."
-      },
-      {
-        trailer: "39h7ZJbRcsw", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
-        desc: "Xoay quanh hành trình sinh tồn của một cặp đôi gia đình kỳ lạ trong thế giới hoang dã mới. Cuộc phiêu lưu đưa họ vượt qua nhiều hiểm nguy, khám phá những điều kỳ diệu và trải qua sự thay đổi sâu sắc từ bên trong.",
-        credit: "“OVERGROWN” © Blender Foundation, studio.blender.org, CC BY 4.0"
-      },
-      {
-        yt: "l5OZu-IrXpw", title: "SINGULARITY", year: 2026, min: 7, genre: "Hoạt hình, Phiêu lưu, Giả tưởng",
-        desc: "Lấy bối cảnh thuở sơ khai của vũ trụ khi các vì sao và thiên hà mới hình thành, một sinh vật vũ trụ nhỏ bé (Critter) bị mất đi ngôi nhà băng giá vì một hố đen khổng lồ. Cậu phải tìm đường lánh nạn cùng những sinh vật phát sáng khác dưới sự che chở của một thực thể vũ trụ khổng lồ giống sứa biển (The One).",
-        credit: "“SINGULARITY” © Blender Foundation, studio.blender.org, CC BY 4.0"
-      },
-      {
-        trailer: "4ECAaQkNAbc", teaser: "Ti5ymnPxSd0", title: "When Life Gives You Tangerines", year: 2025, runtime: "49–85 phút/tập", type: "bo", genre: "Lãng mạn, Đời sống, Chính kịch",
-        desc: "Cuộc đời phiêu lưu và những thử thách của Ae-sun, một cô gái nghèo sinh ra ở Jeju năm 1951, mang ước mơ trở thành nhà thơ, và Gwan-sik, một chàng trai trẻ luôn trân trọng và yêu thương cô.",
-        credit: "“When Life Gives You Tangerines” © Netflix."
-      },
-      {
-        yt: "nCKwUB8EVbc", title: "CEREAL!", year: 2024, min: 2, type: "le", genre: "Hoạt hinh, Hài hước, Giả tưởng",
-        desc: "Xoay quanh câu chuyện một cô gái mua hộp ngũ cốc với mục đích tìm kiếm món quà tặng kèm là một chiếc nhẫn phép thuật bên trong.",
-        credit: "“CEREAL!” © Xierra Cansino / Vancouver Film School."
-      },
-      {
-        yt: "1zwH9xxu9x0", title: "Monitor", year: 2026, min: 3, type: "le", genre: "Hoạt hình, Kinh dị, Tâm lý",
-        desc: "Một cặp vợ chồng trẻ đang cố gắng tận hưởng buổi tối thư giãn trên ghế sofa trong khi theo dõi đứa con mới sinh qua màn hình camera giám sát (baby monitor). Tuy nhiên, những hình ảnh bất thường và đáng sợ bắt đầu xuất hiện trên chiếc màn hình nhỏ bé đó, biến nỗi lo âu thường nhật của việc chăm con nhỏ thành một trải nghiệm rùng rợn.",
-        credit: "“Monitor” © Michael Berardini, mbirdini.com, Standard YouTube License, All Rights Reserved."
-      },
-      {
-        yt: "OkliypZGUMY", title: "TIME FILES", year: 2023, min: 7, type: "le", genre: "Hoạt hình, Chính kịch, Tâm lý",
-        desc: "Những âm thanh quen thuộc như tiếng lách cách, tiếng vo ve, tiếng bíp và tiếng rì rầm lan tỏa khắp căn phòng khi bạn dõi mắt nhìn qua ống kính và những điểm ảnh trên màn hình máy tính. Hãy cùng theo dõi Kado – một cậu bé trải qua biết bao thăng trầm của cuộc đời, từ thuở ấu thơ cho đến khi trưởng thành.",
-        credit: "“TIME FILES” © Lightbox CIIT, lightbox.ciit."
-      },
-      {
-        trailer: "OJsERPNI3D0", teaser: "GiPePnmUR8I", title: "If Wishes Could Kill", year: 2026, runtime: "36-52 phút/tập", type: "bo", genre: "Kinh dị, Siêu nhiên, Bí ẩn",
-        desc: "Tại trường trung học Seorin, một nhóm học sinh phát hiện ra Girigo, một ứng dụng di động tuyên bố có thể thực hiện điều ước của người dùng. Sau cái chết đột ngột của một bạn cùng lớp, họ phát hiện ra mối liên hệ giữa ứng dụng này và một loạt điềm báo siêu nhiên dự đoán cái chết của các học sinh khác. Yoo Se-ah, Lim Na-ri, Kim Geon-woo, Kang Ha-joon và Choi Hyeong-wook cố gắng ngăn chặn vòng luẩn quẩn của cái chết bằng cách điều tra nguồn gốc của ứng dụng.",
-        credit: "“If Wishes Could Kill” © Netflix."
-      },
-      {
-        trailer: "SYF0MxHVAR0", teaser: "gJLy8HVRQus", title: "The Great Flood", year: 2025, min: 108, type: "le", genre: "Khoa học viễn tưởng, Sinh hoạt, Chính kịch",
-        desc: "Một người mẹ và con trai đang vật lộn để sống sót sau khi một trận sóng thần nhấn chìm tòa nhà chung cư của họ.",
-        credit: "“The Great Flood” © Netflix."
-      },
-      {
-        trailer: "wl7uj7n7DoY", title: "The Body", year: 2026, runtime: "? phút/tập", type: "bo", genre: "Trưởng thành, Tâm lý, Kinh dị",
-        desc: "Vào đêm Halloween năm 2004, một nhóm nữ sinh trường Công giáo tổ chức một bữa tiệc tại một tu viện bỏ hoang , uống thuốc lắc và thực hiện một nghi lễ giả thờ Satan , trong đó họ đùa cợt đề nghị hiến tế một trong những bạn cùng lớp làm vật hi sinh trinh nữ để giúp đội nhảy của họ giành được giải thưởng trong một cuộc thi. Sau khi cô gái rơi vào trạng thái hôn mê , những người khác bắt đầu trải nghiệm những gì họ tin là những ảo ảnh tiên tri về cô ấy, gây ra chứng cuồng loạn hàng loạt lan rộng khắp trường học và cộng đồng của họ.",
-        credit: "“The Body” © Netflix."
-      },
-    ];
+    // Danh sách phim nằm trong file movies.js (cùng thư mục với index.html).
 
     // Lấy mã video 11 ký tự từ link hoặc từ mã. Mã sai độ dài thì bỏ trống để trang không bị lỗi.
     function ytId(v, where) {
@@ -1464,31 +1509,25 @@
 
   <script>
     // ===== Tính năng mở rộng: tài khoản, thư viện, đánh giá, thời gian xem, bộ lọc, thông báo =====
-    // LƯU Ý: dữ liệu lưu trong trình duyệt của từng người (localStorage), không có máy chủ.
+    // Chế độ lưu: nếu đã điền firebase-config.js thì tài khoản và dữ liệu lưu trên máy chủ Firebase;
+    // nếu chưa thì lưu trong trình duyệt (localStorage) như trước.
     (() => {
       const NOW = new Date().getFullYear(), ADMIN = "hbnghi0404@gmail.com";
-      // Thông tin thêm cho từng phim (theo tên). Muốn sửa thì sửa ở đây hoặc ghi thẳng vào khối phim.
-      // Trường dùng được: country, quality ("HD" | "4K" | "8K"), type ("le" | "bo"), pop (số), added ("2026-11-30"),
-      // critic: { score: 8.1, source: "IMDb", url: "https://..." }  <- điểm từ trang uy tín, tự điền theo nguồn thật
-      const EXTRA = {
-        "Sintel": { country: "Hà Lan", type: "le", score: 7.4 }, "Big Buck Bunny": { country: "Hà Lan", type: "le ", score: 6.4 }, "Tears of Steel": { country: "Hà Lan", type: "le", score: 5.5 },
-        "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le", score: 5.5 }, "Elephants Dream": { country: "Hà Lan", type: "le", score: 5.6 },
-        "Cosmos Laundromat: First Cycle": { country: "Hà Lan", type: "le", score: 6.8 }, "Spring": { country: "Hà Lan", type: "le", score: 7.2 },
-        "OVERGROWN": { country: "Hà Lan", type: "le" }, "SINGULARITY": { country: "Hà Lan", type: "le" }, "Love Untangled": { country: "Hàn Quốc", type: "le", score: 7.0 },
-        "When Life Gives You Tangerines": { country: "Hàn Quốc", type: "bo", score: 9.0 }, "Opened": { country: "Thái Lan", type: "le", score: 5.8 },
-        "CEREAL!": { country: "Canada", type: "le" }, "Monitor": { country: "Mỹ", type: "le", score: 6.2 }, "TIME FILES": { country: "Philippines", type: "le" },
-        "If Wishes Could Kill": { country: "Hàn Quốc", type: "bo", score: 7.0 }, "The Great Flood": { country: "Hàn Quốc", type: "le", score: 5.4, }, "The Body": { country: "Mỹ", type: "bo", score: 7.3, },
-      };
-      MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = m.type || "le"; });
+      // (Thông tin quốc gia, chất lượng, loại phim nằm trong movies.js)
+      MOVIES.forEach(m => { const x = EXTRA[m.title] || {}; for (const k in x) if (m[k] == null) m[k] = x[k]; m.type = String(m.type || "le").trim(); });
 
       // ---- lưu trữ
       const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch { } } };
       let users = LS.get("rf_users", {}), me = LS.get("rf_me", null);
       if (me && !users[me]) me = null;
-      const uid = () => me || "guest";
-      const data = (u = uid()) => Object.assign({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } }, LS.get("rf_d_" + u, {}));
-      const save = (d, u = uid()) => LS.set("rf_d_" + u, d);
-      const profile = () => me ? users[me] : { name: "Guest", avatar: "s0" };
+      let cloud = null, cu = null;                       // cloud: kết nối máy chủ; cu: người đang đăng nhập trên máy chủ
+      const uid = () => cu ? cu.uid : (me || "guest");
+      const blank = () => ({ fav: [], seen: [], rate: {}, time: { full: 0, trailer: 0, teaser: 0 } });
+      const data = (u = uid()) => (cu && u === cu.uid) ? cu.data : Object.assign(blank(), LS.get("rf_d_" + u, {}));
+      const save = (d, u = uid()) => { if (cu && u === cu.uid) { cu.data = d; cloud.saveData(d); } else LS.set("rf_d_" + u, d); };
+      const profile = () => cu ? { name: cu.name, avatar: cu.avatar } : me ? users[me] : { name: "Guest", avatar: "s0" };
+      const isAdmin = () => me === ADMIN && (!cu || cu.verified);   // nhãn Admin chỉ hiện khi Gmail đã được xác minh
+      const setAvatar = a => { if (cu) { cu.avatar = a; cloud.saveProfile({ avatar: a }); } else { users[me].avatar = a; LS.set("rf_users", users); } };
 
       // ---- mật khẩu: băm PBKDF2 + muối ngẫu nhiên (không lưu mật khẩu gốc)
       const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
@@ -1508,12 +1547,13 @@
       document.body.insertAdjacentHTML("beforeend", '<dialog id="acctDlg" aria-label="Tài khoản"><button class="close" id="acctX" aria-label="Đóng">×</button><div id="acctBody"></div></dialog>');
       const dlg = $("#acctDlg");
       const stats = () => { const t = data().time; return `<div class="stats"><b>Thời gian xem</b><p>Tổng: ${fmt(t.full + t.trailer + t.teaser)}</p><p>Phim: ${fmt(t.full)}</p><p>Trailer: ${fmt(t.trailer)}</p><p>Teaser: ${fmt(t.teaser)}</p></div>`; };
-      function drawAcct(tab = "in", msg = "") {
+      function drawAcct(tab = "in", msg = "", keep = "") {
         const p = profile();
         $("#acctBody").innerHTML = me ? `
       <div class="bigav">${av(p.avatar)}</div>
-      <h3>${esc(p.name)}${me === ADMIN ? '<span class="role">Admin</span>' : ""}</h3>
+      <h3>${esc(p.name)}${isAdmin() ? '<span class="role">Admin</span>' : ""}</h3>
       <p>${esc(me)}</p>
+      ${cu && !cu.verified ? '<p>Email chưa xác minh. <button type="button" class="chip2" id="resend">Gửi lại email xác minh</button></p>' : ""}
       <form id="fName"><input type="text" name="n" value="${esc(p.name)}" maxlength="30" aria-label="Tên người dùng"><button class="btn soft" type="submit">Lưu tên</button></form>
       <p style="margin-top:12px">Ảnh đại diện (chọn ảnh mẫu hoặc tải ảnh của bạn)</p>
       <div class="avpick">${SAMPLES.map((s, i) => `<button data-av="s${i}" class="${p.avatar === "s" + i ? "on" : ""}" aria-label="Ảnh mẫu ${i + 1}"><span style="background:${s[1]}">${s[0]}</span></button>`).join("")}<label title="Tải ảnh từ thiết bị">+<input type="file" accept="image/*" id="upl" hidden></label></div>
@@ -1524,8 +1564,8 @@
       <h3>Bạn đang là Guest</h3>
       <p>Đăng nhập để lưu Yêu thích, Đã xem, điểm đánh giá và thời gian xem.</p>
       <div class="tabsx"><button class="chip2 ${tab === "in" ? "on" : ""}" data-tab2="in">Đăng nhập</button><button class="chip2 ${tab === "up" ? "on" : ""}" data-tab2="up">Đăng ký</button></div>
-      ${tab === "in" ? `<form id="fIn"><input type="email" name="e" placeholder="Gmail" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn main" type="submit">Đăng nhập</button></form>`
-          : `<form id="fUp"><input type="text" name="n" placeholder="Tên người dùng" maxlength="30" autocomplete="username" required><input type="email" name="e" placeholder="Gmail" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="new-password" required><input type="password" name="p2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required><button class="btn main" type="submit">Tạo tài khoản</button></form>`}
+      ${tab === "in" ? `<form id="fIn"><input type="email" name="e" placeholder="Gmail" value="${esc(keep)}" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu" autocomplete="current-password" required><button class="btn main" type="submit">Đăng nhập</button>${cloud ? '<button type="button" class="chip2" id="forgot" style="margin-top:10px">Quên mật khẩu</button>' : ""}</form>`
+          : `<form id="fUp"><input type="text" name="n" placeholder="Tên người dùng" maxlength="30" autocomplete="username" required><input type="email" name="e" placeholder="Gmail" value="${esc(keep)}" autocomplete="email" required><input type="password" name="p" placeholder="Mật khẩu (ít nhất 8 ký tự)" autocomplete="new-password" required><input type="password" name="p2" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required><button class="btn main" type="submit">Tạo tài khoản</button></form>`}
       <p class="note" style="margin-top:10px">Hãy đặt mật khẩu riêng cho trang này, đừng dùng mật khẩu Gmail của bạn.</p>
       ${stats()}<div id="amsg">${msg}</div>`;
       }
@@ -1537,28 +1577,39 @@
 
       dlg.addEventListener("submit", async e => {
         e.preventDefault(); const f = e.target, v = Object.fromEntries(new FormData(f)); let err = "";
+        const tab = f.id === "fUp" ? "up" : "in";
         try {
-          if (f.id === "fName") { const n = v.n.trim(); if (n.length < 2) return drawAcct("", "Tên cần ít nhất 2 ký tự."); users[me].name = n; LS.set("rf_users", users); return after(); }
+          if (f.id === "fName") {
+            const n = v.n.trim(); if (n.length < 2) return drawAcct("", "Tên cần ít nhất 2 ký tự.");
+            if (cu) { cu.name = n; await cloud.saveProfile({ name: n }); } else { users[me].name = n; LS.set("rf_users", users); }
+            return after();
+          }
           const email = (v.e || "").trim().toLowerCase();
-          if (f.id === "fIn") {
-            const u = users[email];
-            if (!u || await dig(v.p, u.salt) !== u.hash) err = "Sai Gmail hoặc mật khẩu.";
-          } else if (f.id === "fUp") {
+          if (f.id === "fUp") {
             if (v.n.trim().length < 2) err = "Tên người dùng cần ít nhất 2 ký tự.";
             else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "Gmail không hợp lệ.";
             else if (v.p.length < 8) err = "Mật khẩu cần ít nhất 8 ký tự.";
             else if (v.p !== v.p2) err = "Mật khẩu nhập lại không khớp.";
+            else if (cloud) await cloud.register(v.n.trim(), email, v.p);
             else if (users[email]) err = "Gmail này đã được đăng ký.";
             else { const salt = rnd(); users[email] = { name: v.n.trim(), salt, hash: await dig(v.p, salt), avatar: "s0" }; LS.set("rf_users", users); }
+          } else if (f.id === "fIn") {
+            if (cloud) await cloud.login(email, v.p);
+            else { const u = users[email]; if (!u || await dig(v.p, u.salt) !== u.hash) err = "Sai Gmail hoặc mật khẩu."; }
           }
-          if (err) return drawAcct(f.id === "fUp" ? "up" : "in", err);
-          me = email; LS.set("rf_me", me); after();
-        } catch { drawAcct(f.id === "fUp" ? "up" : "in", "Trình duyệt này không hỗ trợ đăng nhập an toàn. Hãy mở trang bằng https."); }
+          if (err) return drawAcct(tab, err, email);
+          if (!cloud) { me = email; LS.set("rf_me", me); after(); }   // chế độ máy chủ: after() chạy khi máy chủ báo đã đăng nhập
+        } catch (x) { drawAcct(tab, cloud ? (x.message || "Có lỗi, hãy thử lại.") : "Trình duyệt này không hỗ trợ đăng nhập an toàn. Hãy mở trang bằng https.", (v.e || "").trim().toLowerCase()); }
       });
       dlg.addEventListener("click", e => {
         const t = e.target.closest("[data-tab2]"); if (t) return drawAcct(t.dataset.tab2);
-        const a = e.target.closest("[data-av]"); if (a && me) { users[me].avatar = a.dataset.av; LS.set("rf_users", users); return after(); }
-        if (e.target.closest("#logout")) { me = null; LS.set("rf_me", null); return after(); }
+        const a = e.target.closest("[data-av]"); if (a && me) { setAvatar(a.dataset.av); return after(); }
+        if (e.target.closest("#logout")) { if (cu) { cloud.logout(); return; } me = null; LS.set("rf_me", null); return after(); }
+        if (e.target.closest("#resend")) { cloud.resend().then(() => drawAcct("", "Đã gửi email xác minh, hãy kiểm tra hộp thư (cả mục Spam)."), x => drawAcct("", x.message)); return; }
+        if (e.target.closest("#forgot")) {
+          const em = (dlg.querySelector("input[name=e]").value || "").trim(); if (!em) return drawAcct("in", "Nhập Gmail của bạn vào ô trên rồi bấm lại.");
+          cloud.reset(em).then(() => drawAcct("in", "Đã gửi email đặt lại mật khẩu (nếu Gmail này có tài khoản)."), x => drawAcct("in", x.message)); return;
+        }
         if (e.target.closest("[data-go]")) dlg.close();
       });
       dlg.addEventListener("change", e => {
@@ -1568,7 +1619,7 @@
           const i = new Image(); i.onload = () => {
             const c = document.createElement("canvas"); c.width = c.height = 160; const s = Math.min(i.width, i.height);
             c.getContext("2d").drawImage(i, (i.width - s) / 2, (i.height - s) / 2, s, s, 0, 0, 160, 160);
-            users[me].avatar = c.toDataURL("image/jpeg", .85); LS.set("rf_users", users); after();
+            setAvatar(c.toDataURL("image/jpeg", .85)); after();
           }; i.src = r.result;
         };
         r.readAsDataURL(e.target.files[0]);
@@ -1592,8 +1643,12 @@
       };
 
       // ---- đánh giá (thang 10): chuyên môn + người xem
+      const aggCache = {};
+      const askAgg = m => { const k = movieKey(m); return cloud ? cloud.aggregate(k).then(r => { aggCache[k] = r; }).catch(() => { }) : Promise.resolve(); };
       const agg = m => {
-        const k = movieKey(m); let n = 0, sum = 0, seen = 0, fav = 0;
+        const k = movieKey(m);
+        if (cloud) { const c = aggCache[k] || { n: 0, avg: 0 }; return { n: c.n, avg: c.avg, seen: 0, fav: 0 }; }
+        let n = 0, sum = 0, seen = 0, fav = 0;
         for (const key of Object.keys(localStorage)) if (key.startsWith("rf_d_")) { const d = data(key.slice(5)); if (d.rate[k]) { n++; sum += d.rate[k]; } if (d.seen.includes(k)) seen++; if (d.fav.includes(k)) fav++; }
         return { n, avg: n ? sum / n : 0, seen, fav };
       };
@@ -1605,7 +1660,7 @@
       <div class="rate-row"><span>${mine ? "Bạn chấm: " + mine + "/10" : "Bấm sao để chấm điểm"}${me ? "" : " (Guest: lưu trong trình duyệt này)"}</span></div>`;
       }
       window.renderRate = renderRate;
-      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); };
+      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
       // ---- đo thời gian xem bằng YouTube IFrame API
       let tick = 0, wk = "full";
       const flush = () => { if (tick) { const d = data(); d.time[wk] += (Date.now() - tick) / 1000; save(d); tick = 0; } };
@@ -1643,7 +1698,7 @@
       document.addEventListener("click", e => { if (!e.target.closest(".bellwrap")) $("#bellP").hidden = true; else if (e.target.closest("#bellP [data-i]")) $("#bellP").hidden = true; });
 
       // ---- bộ lọc, Phim lẻ / Phim bộ
-      let F = {};
+      let F = {}, warmed = false;
       const opt = (v, l, c) => `<option value="${esc(String(v))}"${String(v) === String(c) ? " selected" : ""}>${esc(String(l))}</option>`;
       const uniq = f => [...new Set(MOVIES.flatMap(f))].filter(Boolean);
       function drawFilter() {
@@ -1654,6 +1709,7 @@
       <select data-f="quality" aria-label="Chất lượng">${opt("", "Chất lượng", F.quality)}${["HD", "4K", "8K"].map(g => opt(g, g, F.quality)).join("")}</select>
       <select data-f="year" aria-label="Năm phát hành">${opt("", "Năm phát hành", F.year)}${uniq(m => [m.year]).sort((a, b) => b - a).map(y => opt(y, y, F.year)).join("")}</select>
       <select data-f="sort" aria-label="Sắp xếp">${opt("new", "Mới ra lò", F.sort)}${opt("pop", "Phổ biến", F.sort)}</select></div>`;
+        if (cloud && F.sort === "pop" && !warmed) { warmed = true; Promise.all(MOVIES.map(askAgg)).then(drawFilter); }
         const pop = i => { const a = agg(MOVIES[i]); return (MOVIES[i].pop || 0) + a.seen + a.n + a.fav; };
         const L = MOVIES.map((m, i) => i).filter(i => {
           const m = MOVIES[i];
@@ -1672,7 +1728,10 @@
         if (e.target.closest("[data-filter]")) return openFilter("");
         const l = e.target.closest("[data-lib]"); if (l) return showLib(l.dataset.lib);
         const s = e.target.closest("[data-star]");
-        if (s) { const d = data(), k = movieKey(MOVIES[cur]), n = +s.dataset.star; if (d.rate[k] === n) delete d.rate[k]; else d.rate[k] = n; save(d); renderRate(); }
+        if (s) {
+          const d = data(), k = movieKey(MOVIES[cur]), n = +s.dataset.star; if (d.rate[k] === n) delete d.rate[k]; else d.rate[k] = n; save(d); renderRate();
+          if (cloud && cu) cloud.setVote(k, d.rate[k] || 0).then(() => askAgg(MOVIES[cur])).then(renderRate).catch(() => { });
+        }
       });
       document.addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f) { F[f] = e.target.value; drawFilter(); } });
 
@@ -1682,12 +1741,24 @@
         _rr(); const n = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i])); if (!n.length) return;
         $("#rows").insertAdjacentHTML("afterbegin", `<section class="row" id="moi"><h2>Phim mới ra ${NOW}</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">${n.map(i => cardHTML(i, MOVIES[i].yt ? "full" : "trailer")).join("")}</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>`);
       };
+      // ---- kết nối máy chủ (nếu có)
+      function useCloud(c) {
+        cloud = c;
+        c.onAuth(u => { cu = u ? Object.assign(u, { data: Object.assign(blank(), u.data || {}) }) : null; me = cu ? cu.email : null; after(); });
+      }
+      if (window.RFCloud) useCloud(window.RFCloud); else addEventListener("rf-cloud-ready", () => useCloud(window.RFCloud), { once: true });
+      addEventListener("pagehide", () => cloud && cloud.flush && cloud.flush());
       renderRows(); renderGenreMenu();
       $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
       head(); renderBell();
     })();
   </script>
+  <script type="module" src="cloud.js"></script>
   <script src="https://www.youtube.com/iframe_api" async></script>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
+      addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => { }));
+  </script>
 </body>
 
 </html>
