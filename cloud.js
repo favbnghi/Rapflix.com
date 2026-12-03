@@ -65,6 +65,26 @@ const fail = e => { const m = new Error(VI[e && e.code] || "Có lỗi, hãy th�
         if (!score) await S.deleteDoc(ref);
         else await S.setDoc(ref, { movie: key, uid: u.uid, score, at: S.serverTimestamp() });
       },
+      // Bình luận lưu ở movies/{mã phim}/comments (mỗi phim một nhóm riêng, không cần tạo chỉ mục thủ công)
+      async comments(key) {
+        const q = S.query(S.collection(db, "movies", encodeURIComponent(key), "comments"), S.orderBy("at", "desc"), S.limit(40));
+        return (await S.getDocs(q)).docs.map(d => { const v = d.data(); return { id: d.id, uid: v.uid, name: v.name, avatar: v.avatar, text: v.text, at: v.at && v.at.toMillis ? v.at.toMillis() : Date.now() }; });
+      },
+      async addComment(key, { name, avatar, text }) {
+        const u = auth.currentUser; if (!u) throw new Error("Hãy đăng nhập để bình luận.");
+        try {
+          await S.addDoc(S.collection(db, "movies", encodeURIComponent(key), "comments"), { movie: key, uid: u.uid, name, avatar, text, at: S.serverTimestamp() });
+        } catch (e) { throw e.code === "permission-denied" ? new Error("Không đăng được bình luận. Hãy chắc chắn email đã được xác minh rồi bấm \"Tôi đã xác minh\".") : fail(e); }
+      },
+      async delComment(key, id) {
+        try { await S.deleteDoc(S.doc(db, "movies", encodeURIComponent(key), "comments", id)); }
+        catch (e) { throw e.code === "permission-denied" ? new Error("Bạn không có quyền xóa bình luận này.") : fail(e); }
+      },
+      async refresh() { // sau khi bấm link xác minh trong email, lấy lại trạng thái mới
+        const u = auth.currentUser; if (!u) return false;
+        try { await u.reload(); await u.getIdToken(true); } catch (e) { throw fail(e); }
+        return u.emailVerified;
+      },
       async aggregate(key) {
         const q = S.query(S.collection(db, "ratings"), S.where("movie", "==", key));
         const r = (await S.getAggregateFromServer(q, { n: S.count(), avg: S.average("score") })).data();
