@@ -1225,6 +1225,89 @@
         margin-top: -30px
       }
     }
+
+    #cmts {
+      margin-top: 18px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px
+    }
+
+    #cmts h4 {
+      font: 800 18px/1.3 var(--display);
+      margin-bottom: 6px
+    }
+
+    #cmts form {
+      display: grid;
+      gap: 8px;
+      margin: 8px 0 14px
+    }
+
+    #cmts textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 16px;
+      resize: vertical;
+      min-height: 64px
+    }
+
+    #cmts .btn {
+      justify-self: end;
+      min-height: 40px;
+      height: 40px
+    }
+
+    .cmt {
+      display: flex;
+      gap: 10px;
+      margin: 12px 0
+    }
+
+    .cav {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      overflow: hidden;
+      flex: none
+    }
+
+    .cav span,
+    .cav img {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      object-fit: cover;
+      font-size: 18px
+    }
+
+    .cmt p {
+      margin: 2px 0 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere
+    }
+
+    .linkbtn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--pink);
+      cursor: pointer;
+      text-decoration: underline;
+      font: inherit;
+      font-size: 13px
+    }
+
+    #cMsg {
+      color: var(--pink-deep);
+      font-size: 14px;
+      min-height: 18px
+    }
   </style>
 </head>
 
@@ -1328,6 +1411,7 @@
       <div class="meta" id="m-meta"></div>
       <p id="m-desc"></p>
       <div id="rate"></div>
+      <div id="cmts"></div>
       <button class="btn soft save" id="save"></button>
     </div>
   </dialog>
@@ -1570,7 +1654,7 @@
       ${stats()}<div id="amsg">${msg}</div>`;
       }
       const openAcct = (tab) => { drawAcct(tab); if (!dlg.open) dlg.showModal(); };
-      const after = () => { head(); drawAcct(); renderRate?.(); renderBell(); renderSave(); };
+      const after = () => { head(); drawAcct(); renderRate?.(); renderBell(); renderSave(); renderComments(); };
       $("#acct").addEventListener("click", () => openAcct());
       $("#acctX").addEventListener("click", () => dlg.close());
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
@@ -1653,14 +1737,16 @@
         return { n, avg: n ? sum / n : 0, seen, fav };
       };
       function renderRate() {
-        const m = MOVIES[cur], a = agg(m), mine = data().rate[movieKey(m)] || 0, c = m.critic;
+        const m = MOVIES[cur], a = agg(m), mine = data().rate[movieKey(m)] || 0;
+        // điểm chuyên môn: dùng m.critic, hoặc "score" (và "scoreSource" nếu có) ghi trong movies.js
+        const c = m.critic || (m.score != null ? { score: m.score, source: m.scoreSource || "" } : null);
         const src = c && c.source ? (/^https?:\/\//.test(c.url || "") ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.source)}</a>` : esc(c.source)) : "";
         $("#rate").innerHTML = `<div class="rate-row"><span>Chuyên môn: <b>${c && c.score != null ? c.score + "/10" : "Chưa có"}</b> ${src}</span><span>Người xem: <b>${a.n ? a.avg.toFixed(1) + "/10 (" + a.n + " lượt)" : "Chưa có"}</b></span></div>
       <div class="stars" role="group" aria-label="Chấm điểm từ 1 đến 10">${[...Array(10)].map((_, i) => `<button data-star="${i + 1}" class="${i < mine ? "on" : ""}" aria-label="${i + 1} điểm">★</button>`).join("")}</div>
       <div class="rate-row"><span>${mine ? "Bạn chấm: " + mine + "/10" : "Bấm sao để chấm điểm"}${me ? "" : " (Guest: lưu trong trình duyệt này)"}</span></div>`;
       }
       window.renderRate = renderRate;
-      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
+      const _om = openMovie; openMovie = function (i, k) { ep = 0; _om(i, k); renderRate(); renderComments(); if (cloud) askAgg(MOVIES[i]).then(() => { if (MOVIES[cur] === MOVIES[i]) renderRate(); }); };
       // ---- đo thời gian xem bằng YouTube IFrame API
       let tick = 0, wk = "full";
       const flush = () => { if (tick) { const d = data(); d.time[wk] += (Date.now() - tick) / 1000; save(d); tick = 0; } };
@@ -1741,6 +1827,40 @@
         _rr(); const n = MOVIES.map((m, i) => i).filter(i => isNew(MOVIES[i])); if (!n.length) return;
         $("#rows").insertAdjacentHTML("afterbegin", `<section class="row" id="moi"><h2>Phim mới ra ${NOW}</h2><button class="arrow l" data-dir="-1" aria-label="Cuộn trái">‹</button><div class="rail">${n.map(i => cardHTML(i, MOVIES[i].yt ? "full" : "trailer")).join("")}</div><button class="arrow r" data-dir="1" aria-label="Cuộn phải">›</button></section>`);
       };
+      // ---- bình luận (cần máy chủ)
+      let cmtTok = 0, cmtBusy = false;
+      const ago = t => { const s = Math.max(1, Math.round((Date.now() - t) / 1000)); if (s < 60) return "vừa xong"; const m = Math.round(s / 60); if (m < 60) return m + " phút trước"; const h = Math.round(m / 60); if (h < 24) return h + " giờ trước"; const d = Math.round(h / 24); return d < 30 ? d + " ngày trước" : new Date(t).toLocaleDateString("vi-VN"); };
+      function renderComments() {
+        const box = $("#cmts"); if (!box || !$("#modal").open) return;
+        if (!cloud) { box.innerHTML = '<h4>Bình luận</h4><p class="note">Bình luận sẽ bật khi trang được kết nối máy chủ (Firebase).</p>'; return; }
+        const key = movieKey(MOVIES[cur]), tok = ++cmtTok;
+        const form = !cu ? '<p class="note">Hãy <button type="button" class="linkbtn" id="cLogin">đăng nhập</button> để bình luận.</p>'
+          : !cu.verified ? '<p class="note">Cần xác minh email để bình luận (bấm link trong email Firebase gửi cho bạn, nhớ xem mục Spam). <button type="button" class="chip2" id="cResend">Gửi lại email</button> <button type="button" class="chip2" id="cVerified">Tôi đã xác minh</button></p>'
+            : '<form id="cForm"><textarea name="t" maxlength="500" rows="2" placeholder="Viết bình luận (tối đa 500 ký tự)" aria-label="Bình luận" required></textarea><button class="btn main" type="submit">Gửi</button></form>';
+        box.innerHTML = `<h4>Bình luận</h4>${form}<div id="cMsg"></div><div id="cList"><p class="note">Đang tải bình luận…</p></div>`;
+        cloud.comments(key).then(list => {
+          if (tok !== cmtTok) return;
+          $("#cList").innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="cav">${av(c.avatar)}</div><div><b>${esc(c.name)}</b> <span class="meta">${ago(c.at)}</span>${cu && (c.uid === cu.uid || isAdmin()) ? ` <button type="button" class="linkbtn" data-cdel="${esc(c.id)}">Xóa</button>` : ""}<p>${esc(c.text)}</p></div></div>`).join("")
+            : '<p class="note">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
+        }).catch(() => { if (tok === cmtTok) $("#cList").innerHTML = '<p class="note">Không tải được bình luận.</p>'; });
+      }
+      $("#cmts").addEventListener("submit", async e => {
+        e.preventDefault(); const msg = $("#cMsg");
+        if (cmtBusy) { msg.textContent = "Đợi vài giây rồi gửi bình luận tiếp nhé."; return; }
+        const t = String(new FormData(e.target).get("t") || "").trim(); if (!t) return;
+        cmtBusy = true; setTimeout(() => cmtBusy = false, 8000); e.target.querySelector("button").disabled = true;
+        try { await cloud.addComment(movieKey(MOVIES[cur]), { name: cu.name, avatar: /^s\d$/.test(cu.avatar) ? cu.avatar : "s0", text: t }); renderComments(); }
+        catch (x) { msg.textContent = x.message; e.target.querySelector("button").disabled = false; cmtBusy = false; }
+      });
+      $("#cmts").addEventListener("click", async e => {
+        const msg = $("#cMsg");
+        if (e.target.closest("#cLogin")) return openAcct("in");
+        if (e.target.closest("#cResend")) { try { await cloud.resend(); msg.textContent = "Đã gửi email xác minh."; } catch (x) { msg.textContent = x.message; } return; }
+        if (e.target.closest("#cVerified")) { try { cu.verified = await cloud.refresh(); if (!cu.verified) msg.textContent = "Chưa thấy xác minh. Hãy bấm link trong email rồi thử lại."; else after(); } catch (x) { msg.textContent = x.message; } return; }
+        const d = e.target.closest("[data-cdel]");
+        if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
+      });
+
       // ---- kết nối máy chủ (nếu có)
       function useCloud(c) {
         cloud = c;
