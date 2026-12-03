@@ -15,7 +15,7 @@ const MOVIES = [
   {
     hero: true, yt: "Y-rmzh0PI3c", title: "Cosmos Laundromat: First Cycle", year: 2015, min: 12, genre: "Hoạt hình, Khoa học viễn tưởng, Hài kịch đen",
     desc: "Franck, một chú cừu buồn chán, gặp một người bán hàng kỳ lạ và được đề nghị những cuộc đời khác để thử.",
-    credit: "“Cosmos Laundromat” © Blender Foundation, gooseberry.blender.org, CC BY 4.0"
+    credit: "“Cosmos Laundromat” © Blender Foundation, studio.blender.org, CC BY 4.0"
   },
   {
     trailer: "0HwDE0HXbqc", teaser: "yBUI5HEu8NQ", title: "Love Untangled", year: 2025, min: 119, genre: "Tình cảm, Hài hước, Hài lãng mạn",
@@ -25,37 +25,37 @@ const MOVIES = [
   {
     yt: "eRsGyueVLvQ", title: "Sintel", year: 2010, min: 15, genre: "Giả tưởng, Phiêu lưu, Chính kịch",
     desc: "Một cô gái đơn độc lên đường tìm lại con rồng nhỏ mà cô từng cứu và nuôi nấng. Hành trình dẫn cô đến những vùng đất xa xôi và một sự thật đau lòng.",
-    credit: "“Sintel” © Blender Foundation, durian.blender.org, CC BY 3.0"
+    credit: "“Sintel” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
     yt: "aqz-KE-bpKQ", title: "Big Buck Bunny", year: 2008, min: 10, genre: "Hoạt hình, Hài hước, Gia đình",
     desc: "Chú thỏ khổng lồ hiền lành bị ba con gặm nhấm tinh nghịch chọc phá. Khi chúng đi quá xa, chú quyết định dạy cho chúng một bài học.",
-    credit: "“Big Buck Bunny” © Blender Foundation, peach.blender.org, CC BY 3.0"
+    credit: "“Big Buck Bunny” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
     yt: "R6MlUcmOul8", title: "Tears of Steel", year: 2012, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
     desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
-    credit: "“Tears of Steel” © Blender Foundation, mango.blender.org, CC BY 3.0"
+    credit: "“Tears of Steel” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
     yt: "OHOpb2fS-cM", title: "Tears of Steel - 4k version", year: 2013, min: 12, genre: "Khoa học viễn tưởng, Hành động, Chính kịch",
     desc: "Một nhóm chiến binh và nhà khoa học tại Amsterdam cố gắng cứu thế giới khỏi đội quân robot bằng cách quay ngược về quá khứ.",
-    credit: "“Tears of Steel - 4k version (in HD)” © Blender Foundation, ttearsofsteel.org, CC BY 3.0"
+    credit: "“Tears of Steel - 4k version (in HD)” © Blender Foundation, studio.blender.org, CC BY 3.0"
   },
   {
     yt: "TLkA0RELQ1g", title: "Elephants Dream", year: 2006, min: 11, genre: "Khoa học viễn tưởng, Hoạt hình",
     desc: "Hai nhân vật Proog và Emo khám phá một cỗ máy khổng lồ kỳ lạ. Bộ phim ngắn 3D đầu tiên được làm hoàn toàn bằng phần mềm mã nguồn mở.",
-    credit: "“Elephants Dream” © Blender Foundation, orange.blender.org, CC BY 2.5"
+    credit: "“Elephants Dream” © Blender Foundation, studio.blender.org, CC BY 2.5"
   },
   {
     yt: "WhWc3b3KhnY", title: "Spring", year: 2019, min: 8, genre: "Giả tưởng, Hoạt hình, Phiêu lưu",
     desc: "Một cô bé chăn cừu cùng chú chó của mình đối mặt với các linh hồn cổ xưa để mùa xuân có thể trở lại.",
-    credit: "“Spring” © Blender Foundation, cloud.blender.org/spring, CC BY 4.0"
+    credit: "“Spring” © Blender Foundation, studio.blender.org, CC BY 4.0"
   },
   {
     yt: "n6BvlDdH84E", trailer: "1pZcWrsqg5E", title: "Opened", year: 2022, min: 6, genre: "Hoạt hình, Hài hước, Kinh dị",
     desc: "Cậu bé nhân vật chính cực kỳ sợ và từ chối ăn rau. Trong trí tưởng tượng của cậu, những đĩa rau củ ở nhà lẫn ở căn-tin trường học biến thành những 'quái vật' đáng sợ đang rình rập và tấn công mình.",
-    credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License, All Rights Reserved"
+    credit: "“Opened” © Nathanich Chanttharojwong, Standard YouTube License."
   },
   {
     trailer: "39h7ZJbRcsw", title: "OVERGROWN", year: 2026, min: 0, genre: "Hoạt hình, Phiêu lưu, Sinh tồn",
@@ -117,6 +117,66 @@ const MOVIES = [
     desc: "Lee Ga-kyung, kẻ móc túi và lừa đảo tài giỏi nhất Gyeongseong, mơ ước kiếm đủ tiền để trốn khỏi Chōsen và bắt đầu cuộc sống mới ở Hoa Kỳ. Trước đây, cô không thấy tương lai nào khi ở lại Chōsen và từng nghĩ đến việc tự tử, nhưng đã từ bỏ ý định sau khi xem tin tức về việc xây dựng tòa nhà Empire State . Cô đồng ý làm thông dịch viên bí mật tại Chính phủ Nhật Bản tại Hàn Quốc trong 100 ngày thay mặt cho phong trào độc lập , hy vọng tổ chức này có thể giúp cô hiện thực hóa giấc mơ chuyển đến Mỹ, trong khi Đạo luật Nhập cư năm 1924 vẫn còn hiệu lực. Tại đó, cô gặp Sato Hideo, còn được biết đến với tên Kim Tae-woong, một thông dịch viên ưu tú và là con nuôi của Tổng thanh tra Sato Shinichi. Khi cả hai vướng vào những bí mật và lòng trung thành ngầm trong chính quyền thuộc địa, cuộc sống của họ giao nhau giữa hoạt động gián điệp, nguy hiểm và cuộc đấu tranh ngày càng lớn mạnh cho độc lập của Hàn Quốc.",
     credit: "“100 Days of Deception” © Netflix."
   },
+  {
+    yt: "u9lj-c29dxI", title: "WING IT!", year: 2023, min: 4, genre: "Hài hước, Phiêu lưu, Gia đình",
+    desc: "Câu chuyện xoay quanh Cat — một nhà phát minh nhí đầy tham vọng nhưng vụng về — cùng chú chó trung thành tên Dog. Cả hai cố gắng chế tạo một chiếc tên lửa tự chế để bay lên bầu trời, nhưng mọi thứ nhanh chóng biến thành một chuỗi thảm họa hài hước và hỗn loạn ngoài tầm kiểm soát.",
+    credit: "“WING IT!” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "UXqq0ZvbOnk", title: "CHARGE", year: 2022, min: 4, genre: "Hành động, Khoa học viễn tưởng, Hoạt hình",
+    desc: "Lấy bối cảnh một nhà máy điện bỏ hoang trong thế giới tương lai u ám, một người đàn ông lớn tuổi và nghèo khổ (Einar) đột nhập vào khu vực được canh gác nghiêm ngặt để đánh cắp các lõi pin năng lượng. Tuy nhiên, ông bị phát hiện và phải đối đầu sinh tử với một robot an ninh tối tân để giành giật nguồn sống.",
+    credit: "“CHARGE” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "_cMxraX_5RE", title: "Sprite Fright", year: 2021, min: 10, genre: "Hài hước, Kinh dị, Giả tưởng",
+    desc: "Lấy bối cảnh những năm 1980 tại một khu rừng ở Anh, một nhóm thiếu niên ồn ào và thiếu ý thức (do cô nàng Ellie cầm đầu) đi cắm trại và xả rác bừa bãi. Hành động này vô tình chọc giận các Sprite — những sinh vật nấm nhỏ bé trông có vẻ ngây thơ nhưng thực chất vô cùng tàn bạo khi bảo vệ thiên nhiên.",
+    credit: "“Sprite Fright” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "PVGeM40dABA", title: "Coffee Run", year: 2020, min: 3, genre: "Hài hước, Phiêu lưu, Gia đình",
+    desc: "Lấy bối cảnh một buổi sáng bận rộn ở Amsterdam, phim theo chân Tara — một cô gái đang chạy vội qua các con phố và ngõ hẻm để mua cà phê cho kịp giờ làm. Trong suốt hành trình đầy áp lực thời gian đó, cô liên tục gặp lại những mảnh ký ức ùa về qua từng góc phố, tạo nên một câu chuyện không lời thoại nhưng giàu cảm xúc về sự chia ly và những kỷ niệm cũ.",
+    credit: "“Coffee Run” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "apiu3pTIwuY", title: "The Daily Dweebs", year: 2017, min: 4, genre: "Hài hước, Đời sống, Gia đình",
+    desc: "Lấy bối cảnh vùng ngoại ô nước Mỹ những năm 1950, phim xoay quanh Dixey — một chú chó cưng đáng yêu nhưng ngốc nghếch. Chỉ trong vòng 60 giây ngắn ngủi, Dixey trải qua đủ mọi cung bậc cảm xúc từ háo hức, vui sướng đến sụp đổ và hụt hẫng chỉ vì những tình huống trớ trêu xoay quanh chiếc bát ăn của mình.",
+    credit: "“The Daily Dweebs” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "mN0zPOpADL4", title: "Agent 327: Operation Barbershop", year: 2017, min: 4, genre: "Hài hước, Hành động, Gián điệp",
+    desc: "Lấy bối cảnh tại một tiệm cắt tóc bình thường ở Amsterdam, đặc vụ vụng về nhưng dày dạn kinh nghiệm Hendrik IJzerbroot (Agent 327) nhận ra mình đã rơi vào một cái bẫy chết người. Ngay khi bước vào tiệm, ông bị tập kích bất ngờ bởi sát thủ nguy hiểm Boris Kloris cùng đồng bọn, mở màn cho một trận giao chiến nảy lửa tận dụng mọi dụng cụ cắt tóc xung quanh.",
+    credit: "“Agent 327: Operation Barbershop” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "SkVqJ1SGeL0", title: "Caminandes 3: Llamigos", year: 2016, min: 4, genre: "Hài hước, Gia đình",
+    desc: "Lấy bối cảnh vùng núi tuyết Patagonia lạnh giá vào mùa đông, chú lạc đà không bướu vụng về Koro vô tình gặp gỡ Oti — một chú chim cánh cụt Magellan tinh nghịch. Cả hai nhanh chóng lao vào một cuộc rượt đuổi đầy trớ trêu và hài hước để tranh giành những quả mọng đỏ cuối cùng trên cây giữa trời tuyết trắng.",
+    credit: "“Caminandes 3: Llamigos” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "lqiN98z6Dak", title: "Glass Half ", year: 2015, min: 3, genre: "Hài hước, Đời sống, Tâm lý",
+    desc: "Lấy bối cảnh bên trong một phòng triển lãm nghệ thuật hiện đại, phim xoay quanh cuộc tranh cãi nảy lửa giữa hai nhà phê bình nghệ thuật có tính cách hoàn toàn trái ngược nhau: một người theo chủ nghĩa lạc quan (luôn nhìn nhận mọi thứ tích cực) và một người theo chủ nghĩa bi quan (luôn soi mói và chỉ trích). Cả hai liên tục đối đầu để bảo vệ quan điểm của mình trước từng tác phẩm trưng bày.",
+    credit: "“Glass Half ” © Blender Foundation, studio.blender.org, CC BY 4.0"
+  },
+  {
+    yt: "Z4C82eyhwgU", title: "Caminandes 2: Gran Dillama", year: 2013, min: 2, genre: "Hài hước, Thiếu nhi, Gia đình",
+    desc: "Trên thảo nguyên Patagonia rộng lớn, chú lạc đà không bướu Koro phát hiện những bụi cỏ xanh tươi ngon lành nằm ở phía bên kia một hàng rào điện. Nhìn thấy chú tatu (armadillo) dễ dàng chui qua rào mà không hề hấn gì, Koro tìm mọi cách bắt chước theo và liên tục nhận lấy những cú giật điện 'nhớ đời' đầy hài hước.",
+    credit: "“Caminandes 2: Gran Dillama” © Blender Foundation, studio.blender.org, CC BY 3.0"
+  },
+  {
+    trailer: "jotnnMcKTBU", teaser: "A0niUtf-pXU", title: "Tantara", year: 2026, runtime: "0 phút/tập", genre: "Cổ trang, Chính kịch, Âm nhạc",
+    desc: "Lấy bối cảnh ngành giải trí Hàn Quốc từ những năm 1960 đến 1980, câu chuyện kể về Min-ja, một phụ nữ theo đuổi sự nghiệp âm nhạc sau khi lớn lên trong nghèo khó. Cô được người bạn thời thơ ấu Dong-gu đồng hành, cùng bước chân vào ngành công nghiệp giải trí và vượt qua những biến động của thời đại. Sự nghiệp của họ gắn liền với Gil-yeo, một nhà soạn nhạc nổi tiếng với việc phát hiện ra nhiều nghệ sĩ thành công, và Min-hui, một người quen thời thơ ấu theo đuổi con đường riêng trong ngành. Câu chuyện cũng có sự xuất hiện của mẹ Min-hui, Yang-ja, người cố gắng trở thành ca sĩ trong khi phải đối mặt với những khó khăn về tài chính và xã hội của thời kỳ đó.",
+    credit: "“Tantara” © Netflix."
+  },
+  {
+    trailer: "A0GqKTgSpuE", teaser: "O9me3C9y8Xo", title: "Boyfriend on Demand", year: 2026, runtime: "50-68 phút/tập", genre: "Hài hước, Lãng mạn, Khoa học viễn tưởng",
+    desc: "Kiệt sức vì những áp lực công việc, nhà sản xuất webtoon Seo Mi-rae tìm cách thoát khỏi sự phức tạp của các mối quan hệ đời thực thông qua một ứng dụng thực tế ảo trả phí. Dịch vụ này cho phép cô sống trong một thế giới kỹ thuật số, nơi cô có thể tương tác với nhiều đối tác ảo được lập trình để trở thành người lý tưởng của cô. Tuy nhiên, ranh giới giữa tình yêu ảo và thực tế nghề nghiệp của cô bắt đầu mờ nhạt khi cô ngày càng đắm chìm trong thế giới ảo đó.",
+    credit: "“Boyfriend on Demand” © Netflix."
+  },
+  {
+    trailer: "AGh-CwbKMlM", title: "Perfect Crown", year: 2026, runtime: "72-73 phút/tập", genre: "Hài hước, Lãng mạn, Hài lãng mạn",
+    desc: "Lấy bối cảnh một chế độ quân chủ lập hiến thế kỷ 21 , Seong Hui-ju là một người thừa kế giàu có của một tập đoàn chaebol, người tìm cách vượt qua sự kỳ thị xã hội về thân phận thường dân, chưa kết hôn của mình bằng cách đề nghị một hợp đồng hôn nhân với Đại hoàng tử I-an. Trong khi I-an phải đối mặt với áp lực chính trị từ Thái hậu Yoon Yi-rang để kết hôn và dập tắt những tin đồn về tham vọng lên ngôi của mình, cuộc hôn nhân của anh với Hui-ju vấp phải sự phản đối dữ dội từ hoàng gia, Thủ tướng Min Jeong-woo và công chúng hoài nghi. Khi cặp đôi phải vượt qua những nghi thức cung đình cứng nhắc và những lời đe dọa về thể chất nhắm vào Hui-ju, liên minh giao dịch của họ dần dần biến thành một mối tình lãng mạn thực sự, tập trung vào cuộc đấu tranh chung của họ để phá bỏ các hệ thống phân cấp xã hội và bảo vệ lẫn nhau khỏi những ràng buộc của thể chế.",
+    credit: "“Perfect Crown” © Netflix."
+  },
   // <<< HẾT DANH SÁCH PHIM (dòng dưới là dấu đóng danh sách, đừng xóa) >>>
 ];
 
@@ -125,11 +185,14 @@ const MOVIES = [
 // critic: { score: 8.1, source: "IMDb", url: "https://..." }  <- điểm từ trang uy tín, tự điền theo nguồn thật
 const EXTRA = {
   "Sintel": { country: "Hà Lan", type: "le", score: 7.4 }, "Big Buck Bunny": { country: "Hà Lan", type: "le", score: 6.4 }, "Tears of Steel": { country: "Hà Lan", type: "le", score: 5.5 },
-  "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le" }, "Elephants Dream": { country: "Hà Lan", type: "le", score: 5.6 },
+  "Tears of Steel - 4k version": { country: "Hà Lan", quality: "4K", type: "le" }, "Elephants Dream": { country: "Hà Lan", type: "le", score: 5.6 }, "Caminandes 2: Gran Dillama": { country: "Hà Lan", type: "le", score: 6.6 },
   "Cosmos Laundromat: First Cycle": { country: "Hà Lan", type: "le", score: 6.8 }, "Spring": { country: "Hà Lan", type: "le", score: 6.7 }, "OVERGROWN": { country: "Hà Lan", type: "le" },
   "SINGULARITY": { country: "Hà Lan", type: "le" }, "Love Untangled": { country: "Hàn Quốc", type: "le", score: 7.1 }, "When Life Gives You Tangerines": { country: "Hàn Quốc", type: "bo", score: 9.0 },
   "Opened": { country: "Thái Lan", type: "le", score: 5.8 }, "CEREAL!": { country: "Canada", type: "le" }, "The Body": { country: "Mỹ", type: "bo", score: 7.3 },
   "The Great Flood": { country: "Hàn Quốc", type: "le", score: 5.4 }, "If Wishes Could Kill": { country: "Hàn Quốc", type: "bo", score: 7.0 }, "Burnout": { country: "Mexico", type: "le", score: 6.5 },
   "Dead-End Job": { country: "Hàn Quốc", type: "bo", score: 6.9 }, "Doctor X: Mafia in White": { country: "Hàn Quốc", type: "bo", score: 7.5 }, "Teach You a Lesson": { country: "Hàn Quốc", type: "bo", score: 8.4 },
-  "100 Days of Deception": { country: "Hàn Quốc", type: "bo", score: 8.8 }
+  "100 Days of Deception": { country: "Hàn Quốc", type: "bo", score: 8.8 }, "WING IT!": { country: "Hà Lan", type: "le", score: 7.0 }, "CHARGE": { country: "Hà Lan", type: "le", score: 7.7 },
+  "Sprite Fright": { country: "Hà Lan", type: "le", score: 7.5 }, "Coffee Run": { country: "Hà Lan", type: "le", score: 7.1 }, "The Daily Dweebs": { country: "Hà Lan", type: "le", score: 6.4, quality: "8K" },
+  "Agent 327: Operation Barbershop": { country: "Hà Lan", type: "le", score: 6.9 }, "Caminandes 3: Llamigos": { country: "Hà Lan", type: "le", score: 6.9 }, "Glass Half ": { country: "Hà Lan", type: "le", score: 6.9 },
+  "Tantara": { country: "Hàn Quốc", type: "bo" }, "Boyfriend on Demand": { country: "Hàn Quốc", type: "bo", score: 7.3 }, "Perfect Crown": { country: "Hàn Quốc", type: "bo", score: 7.8 },
 };
