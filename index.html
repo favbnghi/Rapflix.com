@@ -1843,6 +1843,7 @@
           $("#cList").innerHTML = list.length ? list.map(c => `<div class="cmt"><div class="cav">${av(c.avatar)}</div><div><b>${esc(c.name)}</b> <span class="meta">${ago(c.at)}</span>${cu && (c.uid === cu.uid || isAdmin()) ? ` <button type="button" class="linkbtn" data-cdel="${esc(c.id)}">Xóa</button>` : ""}<p>${esc(c.text)}</p></div></div>`).join("")
             : '<p class="note">Chưa có bình luận nào. Hãy là người đầu tiên!</p>';
         }).catch(() => { if (tok === cmtTok) $("#cList").innerHTML = '<p class="note">Không tải được bình luận.</p>'; });
+        if (window.RFX) { RFX.onRender(); return; }
       }
       $("#cmts").addEventListener("submit", async e => {
         e.preventDefault(); const msg = $("#cMsg");
@@ -1860,6 +1861,7 @@
         const d = e.target.closest("[data-cdel]");
         if (d && confirm("Xóa bình luận này?")) { try { await cloud.delComment(movieKey(MOVIES[cur]), d.dataset.cdel); renderComments(); } catch (x) { msg.textContent = x.message; } }
       });
+      window.RF = { get cloud() { return cloud; }, get cu() { return cu; }, get me() { return me; }, isAdmin, uid, data, save, av, openAcct, after, SAMPLES, ADMIN };
 
       // ---- kết nối máy chủ (nếu có)
       function useCloud(c) {
@@ -1869,11 +1871,12 @@
       if (window.RFCloud) useCloud(window.RFCloud); else addEventListener("rf-cloud-ready", () => useCloud(window.RFCloud), { once: true });
       addEventListener("pagehide", () => cloud && cloud.flush && cloud.flush());
       renderRows(); renderGenreMenu();
-      $(".chips")?.insertAdjacentHTML("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
+      $(".chips")?.insertAdjacentHTMsL("afterbegin", '<button data-filter>Bộ lọc</button><button data-type="bo">Phim bộ</button>');
       head(); renderBell();
     })();
   </script>
   <script type="module" src="cloud.js"></script>
+  <script type="module" src="extras.js"></script>
   <script src="https://www.youtube.com/iframe_api" async></script>
   <script>
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol))
